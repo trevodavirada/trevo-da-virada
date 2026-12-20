@@ -162,6 +162,7 @@ summary{cursor:pointer;font-weight:600}
 input[type=number],#th,select,textarea{background:var(--field);color:var(--text);border:1px solid var(--glass-b);border-radius:10px;font:inherit}
 #pp,.gn input[type=number]{width:70px;padding:6px;text-align:center}
 #th{padding:3px 6px}
+#th option,select option{background:var(--card);color:var(--text)}
 textarea{width:100%;padding:10px;margin-bottom:8px}
 input[type=checkbox]{accent-color:var(--sel);width:18px;height:18px}
 .gn{padding:16px;border-radius:24px;display:grid;gap:12px}
@@ -694,8 +695,8 @@ if(ch)window.scrollTo(0,0);document.body.classList.remove("navh")}
 {let y=scrollY,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{const n=scrollY,d=n-y,fim=n+innerHeight>=document.documentElement.scrollHeight-4;
 if(fim)document.body.classList.remove("navh");else if(Math.abs(d)>8){document.body.classList.toggle("navh",d>0&&n>80);y=n}
 if(fim)y=n;tk=0})},{passive:true})}
-document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=checkbox]),textarea,select"))document.body.classList.add("kb")});
-document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("input:not([type=checkbox]),textarea,select"))document.body.classList.remove("kb")},350));
+document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=checkbox]),textarea"))document.body.classList.add("kb")});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("input:not([type=checkbox]),textarea"))document.body.classList.remove("kb")},350));
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(SCR.includes(h)&&h!==cur)show(h)});
 function applySt(){document.querySelectorAll("#tabs button").forEach(x=>{x.classList.toggle("on",x.dataset.o===order);x.setAttribute("aria-pressed",x.dataset.o===order)});
 $("pp").value=ST.pp;$("th").value=String(ST.th);$("pt").value=ST.d;
