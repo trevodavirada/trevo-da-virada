@@ -245,6 +245,9 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 #regras li{margin-bottom:4px}
 .rt{border-collapse:collapse;font-size:.84rem;margin:6px 0 8px}
 .rt th,.rt td{border:1px solid var(--bar);padding:5px 10px;text-align:left}
+.emp-r{display:flex;justify-content:center;margin-top:6px}
+.dz{background:none;border:0;color:var(--b0);font-weight:700;font-size:.85rem;padding:10px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dz.ok{color:var(--sel)}
 </style>
 </head>
 <body>
@@ -296,7 +299,7 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 <section id="s-carrinho" class="scr" hidden>
 <h1 class="sh">Seu carrinho</h1>
 <p class="sub">Confira os jogos, o preço e a divisão do bolão. Daqui você copia tudo para levar à lotérica ou ao app.</p>
-<section id="cart" class="pnl gl" style="margin-top:0"><h2>Jogos</h2><div id="cl"></div><div class="tt"><span>Total</span><strong id="tot">R$ 0,00</strong></div><p class="msg" id="odds" style="margin:0 0 8px"></p><div class="bol"><span>Dividir entre <input id="pp" type="number" min="1" max="500" value="1" aria-label="Número de pessoas"> pessoas</span><strong id="cota">R$ 0,00 cada</strong></div><div class="bv" id="bolv" aria-live="polite"></div><p class="msg" id="cpm" role="status"></p><div class="act"><button id="emp">Esvaziar</button><a id="wa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="p" id="cpy">Copiar todos os jogos</button></div><p class="msg" style="margin-top:12px">Preço por jogo, conforme a tabela da Caixa: 6 números = R$ 6, 7 = R$ 42, 8 = R$ 168, 9 = R$ 504, 10 = R$ 1.260, e assim por diante até 20 números = R$ 232.560. Aqui você só monta os jogos; a aposta é feita na lotérica ou no app Loterias Caixa, até as 22h de 31/12. O carrinho guarda até 300 jogos.</p><p class="msg">Bolão: a mensagem do WhatsApp leva os jogos, o total, a chance e o valor de cada pessoa. Quem receber pode colar a mensagem em Comparar › Parecidos entre si para ter os mesmos jogos e conferir depois do sorteio.</p></section>
+<section id="cart" class="pnl gl" style="margin-top:0"><h2>Jogos</h2><div id="cl"></div><div class="tt"><span>Total</span><strong id="tot">R$ 0,00</strong></div><p class="msg" id="odds" style="margin:0 0 8px"></p><div class="bol"><span>Dividir entre <input id="pp" type="number" min="1" max="500" value="1" aria-label="Número de pessoas"> pessoas</span><strong id="cota">R$ 0,00 cada</strong></div><div class="bv" id="bolv" aria-live="polite"></div><p class="msg" id="cpm" role="status"></p><div class="act"><a id="wa" target="_blank" rel="noopener" hidden>Enviar no WhatsApp</a><button class="p" id="cpy">Copiar todos os jogos</button></div><div class="emp-r"><button id="emp" class="dz" hidden>Esvaziar carrinho</button></div><p class="msg" style="margin-top:12px">Preço por jogo, conforme a tabela da Caixa: 6 números = R$ 6, 7 = R$ 42, 8 = R$ 168, 9 = R$ 504, 10 = R$ 1.260, e assim por diante até 20 números = R$ 232.560. Aqui você só monta os jogos; a aposta é feita na lotérica ou no app Loterias Caixa, até as 22h de 31/12. O carrinho guarda até 300 jogos.</p><p class="msg">Bolão: a mensagem do WhatsApp leva os jogos, o total, a chance e o valor de cada pessoa. Quem receber pode colar a mensagem em Comparar › Parecidos entre si para ter os mesmos jogos e conferir depois do sorteio.</p></section>
 <details class="gl" id="regras"><summary>Regras do bolão oficial da Caixa</summary>
 <ul><li>O bolão oficial é registrado na lotérica, ou comprado em cotas prontas na lotérica e no app ou site Loterias Caixa. Cada participante recebe um recibo de cota próprio.</li>
 <li>O prêmio é dividido igualmente entre as cotas, e quem tem o recibo recebe a sua parte direto da Caixa.</li>
@@ -308,7 +311,7 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 <table class="rt"><tr><th>Números por aposta</th><th>Cota mínima</th><th>Cotas</th></tr><tr><td>6</td><td>R$ 7,00</td><td>2 a 8</td></tr><tr><td>7</td><td>R$ 8,00</td><td>2 a 50</td></tr><tr><td>8 ou mais</td><td>R$ 8,00</td><td>2 a 100</td></tr></table>
 <p class="msg">Regras da Mega-Sena, que valem para a Mega da Virada, conforme publicadas pela imprensa em novembro e dezembro de 2026. A Caixa pode ajustar valores: confirme na lotérica antes de registrar o bolão.</p></details>
 <div class="act" style="margin-top:12px"><button data-go="numeros">Escolher mais números</button><button data-go="gerador">Gerar jogos</button></div>
-<section id="res" class="pnl gl"><h2>Conferir resultado</h2><p class="msg" style="margin:0 0 8px">Digite as 6 dezenas sorteadas para conferir todos os jogos do carrinho. Depois do sorteio de 1º/01, use as dezenas da Mega da Virada; antes disso, dá para testar com qualquer concurso.</p><label for="rn" class="msg">Dezenas sorteadas</label><input id="rn" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 04 15 23 38 41 57"><div class="act" style="margin-top:8px"><button class="p" id="rok">Conferir</button><button id="rtest">Testar com o concurso 3099</button><button id="rclr">Limpar</button></div><p class="msg" id="rm" role="status"></p><div id="rr"></div></section>
+<section id="res" class="pnl gl"><h2>Conferir resultado</h2><p class="msg" style="margin:0 0 8px">Digite as 6 dezenas sorteadas para conferir todos os jogos do carrinho. Depois do sorteio de 1º/01, use as dezenas da Mega da Virada; antes disso, dá para testar com qualquer concurso.</p><label for="rn" class="msg">Dezenas sorteadas</label><input id="rn" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 04 15 23 38 41 57"><div class="act" style="margin-top:8px"><button class="p" id="rok">Conferir</button><button id="rtest">Testar com o concurso 3099</button><button id="rclr">Apagar dezenas</button></div><p class="msg" id="rm" role="status"></p><div id="rr"></div></section>
 </section>
 
 <section id="s-comparar" class="scr" hidden>
@@ -334,7 +337,7 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 <div class="bar gl" id="bar" hidden><div>
 <div class="top"><strong id="cnt">0 selecionados</strong><button class="lnk" id="gc" data-go="carrinho">🛒 0 · R$ 0,00</button></div>
 <div class="msg" id="bal"></div><div class="chips" id="chips"></div>
-<div class="act"><button id="rnd">Sugestão aleatória</button><button id="clr">Limpar</button><button id="cxl" hidden>Cancelar edição</button><button class="p" id="add">Adicionar ao carrinho</button></div>
+<div class="act"><button id="rnd">Sugestão aleatória</button><button id="clr">Limpar seleção</button><button id="cxl" hidden>Cancelar edição</button><button class="p" id="add">Adicionar ao carrinho</button></div>
 </div></div>
 
 <nav class="nav gl" id="nav" aria-label="Telas do app">
@@ -449,7 +452,7 @@ renderBol(np);const cb=combos();
 $("odds").textContent=cart.length?`${cart.length} ${cart.length===1?'jogo':'jogos'} · ${dezenas()} dezenas diferentes · ${int(cb.n)} ${cb.n===1?'combinação':'combinações'} de 6 números. Chance de sena com o carrinho: ${cb.up?'até ':''}${umEm(cb.n)}.`:"";
 const wt="Meus Números\n\n"+lista()+"\n\nTotal: "+brl(tot)+" · "+cart.length+(cart.length===1?" jogo":" jogos")+" · "+dezenas()+" dezenas diferentes\nChance de sena: "+(cb.up?"até ":"")+umEm(cb.n)+(np>1?"\nBolão com "+np+" pessoas: "+brl(cota(tot,np))+" cada":"")+"\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem em Comparar › Parecidos entre si, no Trevo da Virada.";
 $("wa").hidden=!cart.length;$("wa").href="https://wa.me/?text="+encodeURIComponent(wt);
-renderCmp();cmpTab();renderRes()}
+renderCmp();cmpTab();renderRes();if(typeof empBtn==="function")empBtn()}
 $("add").onclick=()=>{if(sel.size<6){$("cnt").textContent="Escolha ao menos 6 números";return}
 if(edit>=0){const g=[...sel].sort((a,b)=>a-b),k=edit;if(cart.some((x,j)=>j!==k&&x.join()===g.join())){$("cnt").textContent="Esse jogo já está no carrinho";return}
 cart[k]=g;edit=-1;saveCart();sel=new Set();save();render();renderCart();show("carrinho");$("cpm").textContent="Jogo "+(k+1)+" atualizado ✓";return}
@@ -460,7 +463,15 @@ $("add").textContent="Adicionado ✓";setTimeout(()=>$("add").textContent="Adici
 $("cl").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;
 if(b.dataset.a==="ed"){edit=i;sel=new Set(cart[i]);save();render();show("numeros");return}
 if(edit===i)edit=-1;else if(edit>i)edit--;cart.splice(i,1);saveCart();renderCart();render()};
-$("emp").onclick=()=>{cart=[];saveCart();renderCart()};
+/* esvaziar: pede um segundo toque e, depois, oferece desfazer por 8 segundos */
+let empT=0,undo=null,undoT=0;
+function empBtn(){const b=$("emp");if(cart.length&&undo){undo=null;clearTimeout(undoT)}
+b.hidden=!cart.length&&!undo;b.classList.toggle("ok",!!undo);if(undo)b.textContent="Desfazer: trazer "+undo.length+(undo.length===1?" jogo":" jogos")+" de volta";else if(!empT)b.textContent="Esvaziar carrinho"}
+$("emp").onclick=()=>{const b=$("emp");
+if(undo){cart=undo;undo=null;clearTimeout(undoT);saveCart();renderCart();$("cpm").textContent="Carrinho restaurado ✓";return}
+if(!empT){empT=setTimeout(()=>{empT=0;empBtn()},4000);b.textContent="Toque de novo para apagar "+(cart.length===1?"o jogo":"os "+cart.length+" jogos");return}
+clearTimeout(empT);empT=0;undo=cart;cart=[];edit=-1;saveCart();renderCart();$("cpm").textContent="Carrinho esvaziado.";
+undoT=setTimeout(()=>{undo=null;empBtn();$("cpm").textContent=""},8000)};
 const MS=[[3099,'15/12',[28,30,33,43,51,57]],[3098,'13/12',[14,16,25,33,34,35]],[3097,'10/12',[8,12,33,37,39,60]],[3096,'08/12',[28,30,36,44,53,59]],[3095,'06/12',[33,36,44,46,47,60]],[3094,'03/12',[1,9,17,22,28,53]],[3093,'01/12',[9,11,20,32,40,49]],[3092,'29/11',[3,29,30,39,44,51]],[3091,'26/11',[4,19,22,23,28,37]],[3090,'24/11',[10,14,27,28,47,57]],[3089,'22/11',[17,18,27,36,58,59]],[3088,'19/11',[10,21,24,28,34,44]],[3087,'17/11',[6,10,23,25,48,50]],[3086,'15/11',[3,20,35,38,43,46]],[3085,'12/11',[10,27,29,37,39,59]],[3084,'10/11',[6,14,22,30,31,37]],[3083,'08/11',[22,25,29,37,46,54]],[3082,'06/11',[4,16,23,24,38,44]],[3081,'04/11',[10,17,42,43,57,59]],[3080,'01/11',[13,17,28,29,39,58]],[3079,'30/10',[5,9,16,40,41,59]],[3078,'29/10',[5,7,12,29,34,36]],[3077,'28/10',[2,14,18,31,35,40]],[3076,'27/10',[6,30,32,38,49,57]],[3075,'26/10',[7,10,14,27,36,55]],[3074,'24/10',[2,3,20,25,39,57]],[3073,'22/10',[4,13,23,28,41,58]],[3072,'20/10',[2,6,9,16,31,40]],[3071,'18/10',[12,22,41,45,51,52]],[3070,'14/10',[19,27,29,43,54,60]]];
 const V=D.map(d=>({l:String(d[0]),n:d[1]}));
 const M=MS.map(m=>({l:'#'+m[0]+' · '+m[1],n:m[2]}));

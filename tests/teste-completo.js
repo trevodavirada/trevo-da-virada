@@ -88,6 +88,16 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\u00a0/g, ' ')
   await p.click('#cl [data-a=rm][data-i="3"]');
   check((await p.locator('#cl .g').count()) === 3, 'remover jogo funciona');
 
+  secao('4b. Esvaziar carrinho (confirmação e desfazer)');
+  check(!(await p.isVisible('#emp')) || (await p.textContent('#emp')) === 'Esvaziar carrinho', 'botão "Esvaziar carrinho" com nome claro');
+  await p.click('#emp');
+  check((await p.textContent('#emp')).includes('Toque de novo') && (await p.locator('#cl .g').count()) === 3, 'primeiro toque só pede confirmação');
+  await p.click('#emp');
+  check((await p.locator('#cl .g').count()) === 0 && (await p.textContent('#emp')).startsWith('Desfazer'), 'segundo toque esvazia e oferece desfazer');
+  await p.click('#emp');
+  check((await p.locator('#cl .g').count()) === 3, 'desfazer traz os 3 jogos de volta');
+  check((await p.textContent('#clr')) === 'Limpar seleção' && (await p.textContent('#rclr')) === 'Apagar dezenas', 'botões "Limpar" com nomes diferentes');
+
   secao('5. Regras do bolão');
   const bolao = async (jogos, pessoas) => { await carrinho(p, jogos, pessoas); await abrir(p); await tela(p, 'carrinho'); return txt(p, '#bolv'); };
   let b = await bolao(jogos6(2), 2); check(b.includes('Abaixo do mínimo'), '2 jogos (R$ 12) ficam abaixo do mínimo de R$ 18');
