@@ -454,7 +454,8 @@ let cart=[];
 try{const c=JSON.parse(localStorage.getItem("mvc")||"[]");if(Array.isArray(c))cart=c.slice(0,300).filter(g=>Array.isArray(g)&&g.length>=6&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>=1&&n<=60)&&new Set(g).size===g.length)}catch(e){}
 function saveCart(){try{localStorage.setItem("mvc",JSON.stringify(cart))}catch(e){}}
 const cota=(t,n)=>Math.ceil(t*100/n-1e-6)/100;
-const lista=()=>cart.map((g,i)=>(i+1)+") "+g.map(pad).join(" - ")).join("\n");
+/* negrito do WhatsApp: *texto* */
+const lista=()=>cart.map((g,i)=>"*"+pad(i+1)+")* "+g.map(pad).join(" - ")).join("\n");
 const MAXC=300,TOTAL=50063860;
 const int=v=>Math.round(v).toLocaleString("pt-BR");
 const umEm=c=>c>=TOTAL?"certeza":"1 em "+int(TOTAL/c);
@@ -485,7 +486,7 @@ $("tot").textContent=brl(tot);
 const np=Math.max(1,Math.floor(+$("pp").value)||1);$("cota").textContent=brl(cota(tot,np))+" cada";
 renderBol(np);const cb=combos();
 $("odds").textContent=cart.length?`${cart.length} ${cart.length===1?'jogo':'jogos'} · ${dezenas()} dezenas diferentes · ${int(cb.n)} ${cb.n===1?'combinação':'combinações'} de 6 números. Chance de sena com o carrinho: ${cb.up?'até ':''}${umEm(cb.n)}.`:"";
-const wt="Meus Números\n\n"+lista()+"\n\nTotal: "+brl(tot)+" · "+cart.length+(cart.length===1?" jogo":" jogos")+" · "+dezenas()+" dezenas diferentes\nChance de sena: "+(cb.up?"até ":"")+umEm(cb.n)+(np>1?"\nBolão com "+np+" pessoas: "+brl(cota(tot,np))+" cada":"")+"\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem em Comparar › Parecidos entre si, no Trevo da Virada.";
+const wt="*Meus Números*\n\n"+lista()+"\n\nTotal: "+brl(tot)+" · "+cart.length+(cart.length===1?" jogo":" jogos")+" · "+dezenas()+" dezenas diferentes\nChance de sena: "+(cb.up?"até ":"")+umEm(cb.n)+(np>1?"\nBolão com "+np+" pessoas: "+brl(cota(tot,np))+" cada":"")+"\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem em Comparar › Parecidos entre si, no Trevo da Virada.";
 $("wa").hidden=!cart.length;$("wa").href="https://wa.me/?text="+encodeURIComponent(wt);
 renderCmp();cmpTab();renderRes();if(typeof empBtn==="function")empBtn()}
 $("add").onclick=()=>{if(sel.size<6){$("cnt").textContent="Escolha ao menos 6 números";return}
@@ -543,7 +544,7 @@ h+=`<details><summary>Tabela de números iguais entre cada par</summary><div cla
 el.innerHTML=h}
 $("th").onchange=()=>{ST.th=+$("th").value;saveSt();cmpTab()};
 $("imp").onclick=()=>{let ok=0,bad=0,dup=0,cheio=0;
-$("pt").value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||!/\d/.test(l)||/^(meus|total|dividido|chance|bol[aã]o|para )/i.test(l))return;
+$("pt").value.split(/\r?\n/).forEach(l=>{l=l.replace(/[*_~]/g,"").trim();if(!l||!/\d/.test(l)||/^(meus|total|dividido|chance|bol[aã]o|para )/i.test(l))return;
 l=l.replace(/^(?:jogo\s*)?\d{1,3}\s*[).:]\s+/i,"");
 const nums=[...new Set((l.match(/\d+/g)||[]).map(Number))];
 if(nums.length>=6&&nums.length<=20&&nums.every(x=>x>=1&&x<=60)){const g=nums.sort((a,b)=>a-b);if(cart.some(x=>x.join()===g.join()))dup++;else if(cart.length>=MAXC)cheio++;else{cart.push(g);ok++}}else bad++});
@@ -622,7 +623,7 @@ if(calmo()||!d.open||d.classList.contains("out")){fin();return}d.classList.add("
 document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){closeD(c.closest("dialog"));return}
 const g=e.target.closest("[data-go]");if(g){show(g.dataset.go)}});
 $("cpy").onclick=async()=>{if(!cart.length){$("cpm").textContent="O carrinho está vazio. Adicione jogos antes de copiar.";return}
-$("cpm").textContent="";const t="Meus Números\n\n"+lista();let ok=true;
+$("cpm").textContent="";const t="*Meus Números*\n\n"+lista();let ok=true;
 try{await navigator.clipboard.writeText(t)}catch(e){ok=false}
 const b=$("cpy"),n=cart.length;
 $("dk").textContent=$("pixk").textContent.trim();

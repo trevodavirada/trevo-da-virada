@@ -120,7 +120,7 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\u00a0/g, ' ')
   check(r.includes('15 quadras'), 'jogo de 10 números com 4 acertos dá 15 quadras');
 
   secao('7. Comparar e colar mensagem do WhatsApp');
-  const msg = 'Meus Números\n\n1) 10 - 20 - 30 - 40 - 50 - 60\n2) 05 - 15 - 25 - 35 - 45 - 55\n\nTotal: R$ 12,00 · 2 jogos · 12 dezenas diferentes\nChance de sena: 1 em 25.031.930\nBolão com 2 pessoas: R$ 6,00 cada\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem.';
+  const msg = '*Meus Números*\n\n*01)* 10 - 20 - 30 - 40 - 50 - 60\n*02)* 05 - 15 - 25 - 35 - 45 - 55\n\nTotal: R$ 12,00 · 2 jogos · 12 dezenas diferentes\nChance de sena: 1 em 25.031.930\nBolão com 2 pessoas: R$ 6,00 cada\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem.';
   await tela(p, 'comparar'); await p.click('#cmm [data-m=b]');
   await p.fill('#pt', msg); await p.click('#imp');
   const im = await p.textContent('#impm');
@@ -146,7 +146,11 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\u00a0/g, ' ')
   check(await p.isVisible('#dn'), 'copiar abre a janela de confirmação e apoio');
   check((await p.textContent('#dh')) === 'Seus 3 jogos foram copiados!' && (await p.locator('#okg span').count()) === 3, 'janela mostra o check e os 3 jogos copiados');
   check((await p.evaluate(() => document.getElementById('dn').scrollTop)) === 0, 'janela abre no topo, com o check à vista');
-  check((await p.evaluate(() => navigator.clipboard.readText())).includes('01 - 02 - 03 - 04 - 05 - 06'), 'jogos estão mesmo na área de transferência');
+  const copiado = await p.evaluate(() => navigator.clipboard.readText());
+  check(copiado.includes('01 - 02 - 03 - 04 - 05 - 06'), 'jogos estão mesmo na área de transferência');
+  check(copiado.startsWith('*Meus Números*\n\n*01)* 01 - 02') && copiado.includes('\n*03)* '), 'texto copiado com negrito do WhatsApp (*Meus Números* e *01)*)');
+  const wa = decodeURIComponent((await p.getAttribute('#wa', 'href')).split('text=')[1]);
+  check(wa.startsWith('*Meus Números*\n\n*01)* '), 'mensagem do WhatsApp com o mesmo negrito');
   check((await p.textContent('#dk')).length > 20, 'chave Pix aparece na janela');
   await p.click('#dn [data-close]'); await p.waitForTimeout(400);
   check(!(await p.isVisible('#dn')), 'janela de apoio fecha');
