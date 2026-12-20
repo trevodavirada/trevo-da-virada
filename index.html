@@ -256,9 +256,14 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 #regras li{margin-bottom:4px}
 .rt{border-collapse:collapse;font-size:.84rem;margin:6px 0 8px}
 .rt th,.rt td{border:1px solid var(--bar);padding:5px 10px;text-align:left}
-.emp-r{display:flex;justify-content:center;margin-top:6px}
-.dz{background:none;border:0;color:var(--b0);font-weight:700;font-size:.85rem;padding:10px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.dz.ok{color:var(--sel)}
+.emp-r{display:flex;justify-content:center;margin-top:12px}
+.dz{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:rgba(217,58,114,.1);border:1.5px solid var(--b0);color:var(--b0);font-weight:700;font-size:.92rem;padding:11px 18px;min-height:48px;border-radius:14px;cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.dz::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat}
+.dz:active{transform:scale(.97)}
+.dz.cf{background:var(--b0);color:#fff}
+.dz.ok{background:rgba(47,69,240,.1);border-color:var(--sel);color:var(--sel)}
+.dz.ok::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){.dz.cf{animation:treme .35s ease}@keyframes treme{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}}
 /* copiar jogos: botão vira verde com estouro de bolinhas, e a janela abre com um check desenhado */
 .act .p.done{background:linear-gradient(145deg,#3DD17A,#16A34A);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(22,163,74,.45)}
 .pop{position:fixed;width:0;height:0;pointer-events:none;z-index:50}
@@ -513,11 +518,11 @@ if(edit===i)edit=-1;else if(edit>i)edit--;cart.splice(i,1);saveCart();renderCart
 /* esvaziar: pede um segundo toque e, depois, oferece desfazer por 8 segundos */
 let empT=0,undo=null,undoT=0;
 function empBtn(){const b=$("emp");if(cart.length&&undo){undo=null;clearTimeout(undoT)}
-b.hidden=!cart.length&&!undo;b.classList.toggle("ok",!!undo);if(undo)b.textContent="Desfazer: trazer "+undo.length+(undo.length===1?" jogo":" jogos")+" de volta";else if(!empT)b.textContent="Esvaziar carrinho"}
+b.hidden=!cart.length&&!undo;b.classList.toggle("ok",!!undo);b.classList.toggle("cf",!!empT&&!undo);if(undo)b.textContent="Desfazer: trazer "+undo.length+(undo.length===1?" jogo":" jogos")+" de volta";else if(!empT)b.textContent="Esvaziar carrinho"}
 $("emp").onclick=()=>{const b=$("emp");
 if(undo){cart=undo;undo=null;clearTimeout(undoT);saveCart();renderCart();$("cpm").textContent="Carrinho restaurado ✓";return}
-if(!empT){empT=setTimeout(()=>{empT=0;empBtn()},4000);b.textContent="Toque de novo para apagar "+(cart.length===1?"o jogo":"os "+cart.length+" jogos");return}
-clearTimeout(empT);empT=0;undo=cart;cart=[];edit=-1;saveCart();renderCart();$("cpm").textContent="Carrinho esvaziado.";
+if(!empT){empT=setTimeout(()=>{empT=0;empBtn()},4000);b.classList.add("cf");b.textContent="Toque de novo para apagar "+(cart.length===1?"o jogo":"os "+cart.length+" jogos");return}
+clearTimeout(empT);empT=0;b.classList.remove("cf");undo=cart;cart=[];edit=-1;saveCart();renderCart();$("cpm").textContent="Carrinho esvaziado.";
 undoT=setTimeout(()=>{undo=null;empBtn();$("cpm").textContent=""},8000)};
 const MS=[[3099,'15/12',[28,30,33,43,51,57]],[3098,'13/12',[14,16,25,33,34,35]],[3097,'10/12',[8,12,33,37,39,60]],[3096,'08/12',[28,30,36,44,53,59]],[3095,'06/12',[33,36,44,46,47,60]],[3094,'03/12',[1,9,17,22,28,53]],[3093,'01/12',[9,11,20,32,40,49]],[3092,'29/11',[3,29,30,39,44,51]],[3091,'26/11',[4,19,22,23,28,37]],[3090,'24/11',[10,14,27,28,47,57]],[3089,'22/11',[17,18,27,36,58,59]],[3088,'19/11',[10,21,24,28,34,44]],[3087,'17/11',[6,10,23,25,48,50]],[3086,'15/11',[3,20,35,38,43,46]],[3085,'12/11',[10,27,29,37,39,59]],[3084,'10/11',[6,14,22,30,31,37]],[3083,'08/11',[22,25,29,37,46,54]],[3082,'06/11',[4,16,23,24,38,44]],[3081,'04/11',[10,17,42,43,57,59]],[3080,'01/11',[13,17,28,29,39,58]],[3079,'30/10',[5,9,16,40,41,59]],[3078,'29/10',[5,7,12,29,34,36]],[3077,'28/10',[2,14,18,31,35,40]],[3076,'27/10',[6,30,32,38,49,57]],[3075,'26/10',[7,10,14,27,36,55]],[3074,'24/10',[2,3,20,25,39,57]],[3073,'22/10',[4,13,23,28,41,58]],[3072,'20/10',[2,6,9,16,31,40]],[3071,'18/10',[12,22,41,45,51,52]],[3070,'14/10',[19,27,29,43,54,60]]];
 const V=D.map(d=>({l:String(d[0]),n:d[1]}));
