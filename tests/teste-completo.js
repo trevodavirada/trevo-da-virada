@@ -121,12 +121,15 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\u00a0/g, ' ')
 
   secao('7. Comparar e colar mensagem do WhatsApp');
   const msg = '*Meus Números*\n\n*01)* 10 - 20 - 30 - 40 - 50 - 60\n*02)* 05 - 15 - 25 - 35 - 45 - 55\n\nTotal: R$ 12,00 · 2 jogos · 12 dezenas diferentes\nChance de sena: 1 em 25.031.930\nBolão com 2 pessoas: R$ 6,00 cada\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem.';
-  await tela(p, 'comparar'); await p.click('#cmm [data-m=b]');
+  await tela(p, 'comparar'); await p.click('#colar summary');
   await p.fill('#pt', msg); await p.click('#imp');
   const im = await p.textContent('#impm');
   check(im.startsWith('2 jogos adicionados') && !im.includes('ignorada'), 'cola a mensagem e importa só os 2 jogos', im);
   await p.click('#cmm [data-m=a]');
-  check((await p.textContent('#cm')).includes('3070–3099'), 'comparação usa os concursos 3070 a 3099');
+  check((await p.textContent('#cm-a')).includes('3070–3099'), 'comparação usa os concursos 3070 a 3099');
+  check((await p.locator('#cm .cj').first().locator('.dots i').count()) === 47, 'cada jogo mostra 47 bolinhas (17 Viradas + 30 Mega-Sena)');
+  await p.click('#cmm [data-m=b]');
+  check(await p.isVisible('#cp .vd') && (await p.locator('#cp .kp div').count()) === 3, 'entre seus jogos: veredito e 3 números grandes');
 
   secao('8. Dados salvos e apagar');
   await abrir(p); await tela(p, 'carrinho');
