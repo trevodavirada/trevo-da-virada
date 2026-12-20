@@ -138,8 +138,15 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\u00a0/g, ' ')
 
   secao('9. Copiar jogos e janela de apoio');
   await carrinho(p, jogos6(3)); await abrir(p); await tela(p, 'carrinho');
-  await p.click('#cpy'); await p.waitForTimeout(500);
-  check(await p.isVisible('#dn'), 'copiar abre a janela de apoio');
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await p.click('#cpy'); await p.waitForTimeout(150);
+  check((await p.textContent('#cpy')).includes('3 jogos copiados'), 'botão confirma "3 jogos copiados"');
+  check((await p.locator('.pop i').count()) > 0, 'bolinhas estouram do botão');
+  await p.waitForTimeout(1200);
+  check(await p.isVisible('#dn'), 'copiar abre a janela de confirmação e apoio');
+  check((await p.textContent('#dh')) === 'Seus 3 jogos foram copiados!' && (await p.locator('#okg span').count()) === 3, 'janela mostra o check e os 3 jogos copiados');
+  check((await p.evaluate(() => document.getElementById('dn').scrollTop)) === 0, 'janela abre no topo, com o check à vista');
+  check((await p.evaluate(() => navigator.clipboard.readText())).includes('01 - 02 - 03 - 04 - 05 - 06'), 'jogos estão mesmo na área de transferência');
   check((await p.textContent('#dk')).length > 20, 'chave Pix aparece na janela');
   await p.click('#dn [data-close]'); await p.waitForTimeout(400);
   check(!(await p.isVisible('#dn')), 'janela de apoio fecha');

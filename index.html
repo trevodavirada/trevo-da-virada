@@ -248,6 +248,37 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 .emp-r{display:flex;justify-content:center;margin-top:6px}
 .dz{background:none;border:0;color:var(--b0);font-weight:700;font-size:.85rem;padding:10px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dz.ok{color:var(--sel)}
+/* copiar jogos: botão vira verde com estouro de bolinhas, e a janela abre com um check desenhado */
+.act .p.done{background:linear-gradient(145deg,#3DD17A,#16A34A);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(22,163,74,.45)}
+.pop{position:fixed;width:0;height:0;pointer-events:none;z-index:50}
+.pop i{position:absolute;width:9px;height:9px;border-radius:50%;left:-4px;top:-4px}
+.okc{display:grid;place-items:center;margin:2px auto 10px;width:84px;height:84px}
+.okc svg{width:84px;height:84px;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.okc circle{stroke:#22B864;fill:rgba(34,184,100,.12)}
+.okc path{stroke:#22B864}
+.okc.warn2 circle{stroke:var(--b4);fill:rgba(242,169,0,.12)}
+.okc.warn2 path{display:none}
+.dl h2.ok-t:focus{outline:none}
+.dl h2.ok-t{justify-content:center;text-align:center;font-size:1.35rem;margin:0 0 4px}
+.ok-s{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 10px;line-height:1.4}
+.okg{display:flex;flex-direction:column;gap:5px;align-items:center;margin:0 0 16px}
+.okg span{font-weight:700;font-variant-numeric:tabular-nums;font-size:.88rem;padding:4px 12px;border-radius:999px;background:var(--field);border:1px solid var(--glass-b)}
+.okg span.mais{font-weight:600;color:var(--muted)}
+.dn-sep{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--bar);padding-top:14px;margin:0 0 6px;font-size:.98rem}
+.dn-sep svg{color:var(--b0);flex:none}
+@media (prefers-reduced-motion:no-preference){
+.pop i{animation:voa .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes voa{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.act .p.done{animation:pulo .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pulo{0%{transform:scale(.9)}100%{transform:none}}
+#dn[open] .okc{animation:okpop .6s cubic-bezier(.2,1.6,.4,1) both}
+#dn[open] .okc circle{stroke-dasharray:145;stroke-dashoffset:145;animation:traco .5s .15s ease-out forwards}
+#dn[open] .okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:traco .35s .6s ease-out forwards}
+#dn[open] .okg span{animation:sobe .4s cubic-bezier(.2,.9,.3,1) both}
+#dn[open] .okg span:nth-child(1){animation-delay:.7s}#dn[open] .okg span:nth-child(2){animation-delay:.78s}#dn[open] .okg span:nth-child(3){animation-delay:.86s}#dn[open] .okg span:nth-child(4){animation-delay:.94s}#dn[open] .okg span:nth-child(5){animation-delay:1.02s}
+@keyframes okpop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes traco{to{stroke-dashoffset:0}}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -361,8 +392,12 @@ dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
 </div></dialog>
 
 <dialog id="dn" aria-labelledby="dh"><div class="dl">
-<div class="dl-t"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:var(--b0);flex:none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><h2 id="dh">Seus jogos foram copiados ✓</h2></div>
+<div class="okc" id="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg></div>
+<h2 id="dh" class="ok-t" tabindex="-1" autofocus>Seus jogos foram copiados!</h2>
+<p class="ok-s" id="dsub">Agora é só colar no app Loterias Caixa, no WhatsApp ou onde quiser.</p>
+<div class="okg" id="okg"></div>
 <textarea id="dta" rows="6" readonly hidden aria-label="Seus jogos"></textarea>
+<div class="dn-sep"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><b>Gostou? Apoie o projeto</b></div>
 <p class="msg" style="font-size:.92rem">Este site é grátis, sem anúncios e feito com carinho. Se ele ajudou você a organizar a sorte, que tal pagar um cafezinho ao projeto? Qualquer valor ajuda a mantê-lo no ar.</p>
 <div class="qrw"><svg class="qr sm" viewBox="0 0 61 61" role="img" aria-label="QR Code do Pix"><use href="#qr"/></svg></div><div class="dn-k"><span class="dn-l">Chave Pix (aleatória)</span><code class="pixk" id="dk" translate="no"></code></div>
 <div class="act"><button class="p" id="pixcp2">Copiar chave Pix</button><button data-close>Agora não</button></div>
@@ -589,8 +624,20 @@ const g=e.target.closest("[data-go]");if(g){show(g.dataset.go)}});
 $("cpy").onclick=async()=>{if(!cart.length){$("cpm").textContent="O carrinho está vazio. Adicione jogos antes de copiar.";return}
 $("cpm").textContent="";const t="Meus Números\n\n"+lista();let ok=true;
 try{await navigator.clipboard.writeText(t)}catch(e){ok=false}
-$("dk").textContent=$("pixk").textContent.trim();$("dh").textContent=ok?"Seus jogos foram copiados ✓":"Quase lá: copie seus jogos";
-const ta=$("dta");ta.hidden=ok;if(!ok)ta.value=t;openD($("dn"));if(!ok){ta.focus();ta.select()}};
+const b=$("cpy"),n=cart.length;
+$("dk").textContent=$("pixk").textContent.trim();
+$("dh").textContent=ok?(n===1?"Seu jogo foi copiado!":"Seus "+n+" jogos foram copiados!"):"Quase lá: copie seus jogos";
+$("dsub").textContent=ok?"Agora é só colar no app Loterias Caixa, no WhatsApp ou onde quiser.":"O navegador não deixou copiar sozinho. Toque no texto abaixo, selecione tudo e copie.";
+$("okc").classList.toggle("warn2",!ok);
+$("okg").innerHTML=ok?cart.slice(0,4).map(g=>`<span>${g.map(pad).join(" ")}</span>`).join("")+(n>4?`<span class="mais">+ ${n-4} ${n-4===1?'jogo':'jogos'}</span>`:""):"";
+const ta=$("dta");ta.hidden=ok;if(!ok)ta.value=t;
+const anima=ok&&!calmo();
+if(ok){clearTimeout(b._t);b.classList.add("done");b.textContent="✓ "+(n===1?"1 jogo copiado":n+" jogos copiados");b._t=setTimeout(()=>{b.classList.remove("done");b.textContent="Copiar todos os jogos"},2800);if(anima)estoura(b)}
+setTimeout(()=>{const d=$("dn");openD(d);if(!ok){ta.focus({preventScroll:true});ta.select()}else $("dh").focus({preventScroll:true});d.scrollTop=0},anima?700:0)};
+function estoura(el){const r=el.getBoundingClientRect(),w=document.createElement("div");w.className="pop";w.style.left=(r.left+r.width/2)+"px";w.style.top=(r.top+r.height/2)+"px";
+const c=["#FFC83D","#5B72FF","#3DD17A","#FF8FB3","#2F45F0"];
+w.innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,d=55+Math.random()*45;return `<i style="--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;background:${c[i%5]}"></i>`}).join("");
+document.body.appendChild(w);setTimeout(()=>w.remove(),900)}
 $("showintro").onclick=()=>openD($("intro"));
 let wp=0;$("wipe").onclick=()=>{const b=$("wipe");
 if(!wp){wp=1;b.textContent="Toque de novo para apagar tudo";setTimeout(()=>{wp=0;b.textContent="Apagar meus dados neste aparelho"},4000);return}
