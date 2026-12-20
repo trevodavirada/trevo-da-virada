@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trevo da Virada</title>
+<meta name="claude:search" content="Trevo da Virada, organizador não oficial de jogos para a Mega da Virada 2026, com prêmio estimado de R$ 1 bilhão. Um app em várias telas com menu embaixo: início com contagem regressiva para o sorteio, números sorteados desde 2009, gerador de jogos, carrinho com preço, edição de jogos e bolão conferido pelas regras oficiais, comparação com sorteios passados, conferência do resultado depois do sorteio e apoio por Pix com QR Code. Visual azul com vidro líquido (liquid glass). Tudo fica salvo só no aparelho.">
+<meta name="description" content="Organizador não oficial de jogos para a virada: escolha números, veja o histórico, monte o carrinho e divida o bolão.">
+<meta property="og:title" content="Trevo da Virada">
+<meta property="og:description" content="Organize seus jogos para o prêmio estimado de R$ 1 bilhão da Mega da Virada 2026.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131A40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap">
+<style>
+/* Layout: app em telas (início, números, gerador, carrinho, comparar, apoio) com menu de vidro fixo embaixo.
+   Cor: azul-índigo e marinho da noite de virada, dourado só no prêmio. Vidro: translucidez + blur + brilho de borda. */
+:root{--bg:#E8EDFA;--card:#fff;--text:#131A40;--muted:#55608C;--ball:#fff;--ball2:#D5DBF2;--sel:#2F45F0;--sel-t:#fff;--b0:#D93A72;--b4:#F2A900;--bn:#131A40;--bn-t:#fff;--bar:rgba(19,26,64,.15);--ringc:rgba(255,255,255,.95);--field:rgba(255,255,255,.62);
+--glass:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.36));--glass-hi:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,255,255,.66));--glass-b:rgba(255,255,255,.82);--rim:rgba(255,255,255,.95);--shadow:0 10px 30px rgba(19,26,64,.14);--dlg:linear-gradient(150deg,rgba(255,255,255,.95),rgba(236,241,255,.9));
+--bgfx:radial-gradient(60% 36% at 8% 4%,rgba(47,69,240,.34),transparent 70%),radial-gradient(55% 34% at 100% 14%,rgba(255,200,61,.55),transparent 70%),radial-gradient(60% 40% at 0% 58%,rgba(217,58,114,.2),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(47,69,240,.32),transparent 70%),radial-gradient(50% 30% at 40% 100%,rgba(61,209,209,.26),transparent 70%);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0C1033;--card:#161B4A;--text:#EEF0FF;--muted:#A4ACDB;--ball:#F4F6FF;--ball2:#B9C2EC;--sel:#5B72FF;--b0:#FF6B9B;--bn:#2A3170;--bar:rgba(255,255,255,.16);--ringc:rgba(12,16,51,.95);--field:rgba(255,255,255,.09);
+--glass:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05));--glass-hi:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.1));--glass-b:rgba(255,255,255,.2);--rim:rgba(255,255,255,.3);--shadow:0 12px 34px rgba(0,0,0,.45);--dlg:linear-gradient(150deg,rgba(40,48,120,.94),rgba(18,24,76,.94));
+--bgfx:radial-gradient(60% 36% at 8% 4%,rgba(47,69,240,.6),transparent 70%),radial-gradient(55% 34% at 100% 14%,rgba(255,200,61,.2),transparent 70%),radial-gradient(60% 40% at 0% 58%,rgba(217,58,114,.3),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(47,69,240,.55),transparent 70%),radial-gradient(50% 30% at 40% 100%,rgba(61,209,209,.2),transparent 70%)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0C1033;--card:#161B4A;--text:#EEF0FF;--muted:#A4ACDB;--ball:#F4F6FF;--ball2:#B9C2EC;--sel:#5B72FF;--b0:#FF6B9B;--bn:#2A3170;--bar:rgba(255,255,255,.16);--ringc:rgba(12,16,51,.95);--field:rgba(255,255,255,.09);
+--glass:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05));--glass-hi:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.1));--glass-b:rgba(255,255,255,.2);--rim:rgba(255,255,255,.3);--shadow:0 12px 34px rgba(0,0,0,.45);--dlg:linear-gradient(150deg,rgba(40,48,120,.94),rgba(18,24,76,.94));
+--bgfx:radial-gradient(60% 36% at 8% 4%,rgba(47,69,240,.6),transparent 70%),radial-gradient(55% 34% at 100% 14%,rgba(255,200,61,.2),transparent 70%),radial-gradient(60% 40% at 0% 58%,rgba(217,58,114,.3),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(47,69,240,.55),transparent 70%),radial-gradient(50% 30% at 40% 100%,rgba(61,209,209,.2),transparent 70%)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding-block:14px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.sc-numeros{padding-bottom:236px}
+main{max-width:560px;margin:0 auto}
+button,select,textarea,input{font-family:inherit}
+.bgfx{position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:var(--bgfx)}
+@media (prefers-reduced-motion:no-preference){.bgfx{animation:drift 28s ease-in-out infinite alternate}@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1.04)}to{transform:translate3d(2%,2%,0) scale(1.1)}}}
+/* vidro */
+.gl{background:var(--glass);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px rgba(255,255,255,.07),var(--shadow)}
+/* desfoque só no que flutua sobre o conteúdo: nos cartões o fundo já é liso e o blur só pesava no celular */
+.nav,.bar{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav.gl,.bar.gl,dialog{background:var(--card)}}
+/* tipografia */
+h1.sh{font-size:1.75rem;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:4px 0 8px;text-wrap:balance}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:.95rem;line-height:1.45;max-width:46ch}
+.msg{font-size:.78rem;color:var(--muted);line-height:1.45}
+h2{text-wrap:balance}
+/* barra de cima */
+.tbar{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:22px;margin-bottom:16px}
+.logo{width:38px;height:38px;flex:none;border-radius:11px;display:block}
+.tb-t{flex:1;min-width:0;margin:0;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcd{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--glass-hi);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--rim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcd .dot{width:7px;height:7px;border-radius:50%;background:#22B864;box-shadow:0 0 0 3px rgba(34,184,100,.2)}
+#hcm{min-width:6.2ch}
+.ib.ap{width:auto;height:40px;padding:0 14px 0 11px;display:inline-flex;gap:6px;border-radius:999px;color:var(--text);font-weight:700;font-size:.85rem}
+.ib.ap svg{color:var(--b0)}
+@media (prefers-reduced-motion:no-preference){.hcd .dot{animation:pisca 1s ease-in-out infinite}.ib.ap svg{animation:bate 1.4s ease-in-out infinite}@keyframes pisca{50%{opacity:.25}}@keyframes bate{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.2)}}}
+@media (max-width:419px){.tb-t{display:none}.hcd{margin-left:auto}}
+@media (max-width:339px){.ib.ap span{display:none}.ib.ap{padding:0 11px}}
+.ib{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--glass-b);background:var(--glass-hi);box-shadow:inset 0 1px 0 var(--rim);color:var(--b0);cursor:pointer;padding:0}
+/* prêmio e contagem */
+.prize{position:relative;overflow:hidden;border-radius:24px;padding:18px 16px 16px;margin:0 0 14px;color:#fff;border:1px solid rgba(255,255,255,.36);background:radial-gradient(circle at 85% 8%,rgba(255,200,61,.42),transparent 46%),linear-gradient(135deg,#2F45F0,#131A40);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -26px 40px rgba(255,255,255,.05),0 16px 38px rgba(47,69,240,.32)}
+.prize::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(2px 2px at 70% 12%,#FFC83D,transparent),radial-gradient(1.5px 1.5px at 92% 58%,#fff,transparent),radial-gradient(2px 2px at 40% 86%,#FF8FB3,transparent),radial-gradient(1.5px 1.5px at 8% 70%,#FFC83D,transparent)}
+@media (prefers-reduced-motion:no-preference){.prize::before{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}}
+.prize>*{position:relative}
+.pz-k{font-size:.8rem;font-weight:600;opacity:.94}
+.pz-v{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:#FFC83D;line-height:1.05;margin:2px 0 6px;text-shadow:0 2px 14px rgba(8,12,60,.4)}
+.pz-s{margin:0 0 12px;font-size:.85rem;line-height:1.4;opacity:.95}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.cdt{display:flex;flex-direction:column;align-items:center;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cdt b{font-size:1.8rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.cdt span{font-size:.64rem;margin-top:5px;opacity:.92;text-transform:uppercase;letter-spacing:.07em}
+.pz-i{display:flex;flex-wrap:wrap;gap:6px}
+.pz-i span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 10px;font-size:.76rem;font-weight:600}
+.pz-c{margin-top:10px;font-size:.86rem;font-weight:700;color:#FFE08A}
+/* cartões de passo */
+.list{display:grid;gap:10px;margin:14px 0}
+.stp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;color:var(--text);font:inherit;cursor:pointer}
+.stp .ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#5B72FF,#2F45F0);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px rgba(47,69,240,.35)}
+.stp>span:nth-child(2){min-width:0}
+.stp b{display:block;font-size:.98rem}
+.stp small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3;margin-top:2px}
+.stp .ch{margin-left:auto;color:var(--muted);flex:none}
+/* menu de baixo */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:560px;display:flex;gap:2px;padding:5px;border-radius:26px;z-index:20}
+.nav,.bar{background:var(--glass-hi)}
+.nav button{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);min-height:54px;padding:8px 2px 9px;border-radius:21px;font-size:.76rem;font-weight:600;cursor:pointer}
+.nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button[aria-current=page]{background:var(--glass-hi);color:var(--text);box-shadow:inset 0 1px 0 var(--rim),0 3px 10px rgba(19,26,64,.14)}
+.nav button[aria-current=page] svg{color:var(--sel)}
+.nav button[aria-current=page]::after{content:"";position:absolute;left:32%;right:32%;bottom:3px;height:3px;border-radius:3px;background:var(--sel)}
+/* o menu (e a barra de seleção) saem da frente ao rolar para baixo e voltam ao rolar para cima; com teclado aberto, o menu some */
+.nav,.bar{transition:transform .25s ease,opacity .25s ease}
+body.navh .nav{transform:translate(-50%,calc(100% + 20px));opacity:0;pointer-events:none}
+body.navh .bar{transform:translate(-50%,70px)}
+body.kb .nav{display:none}
+body.kb .bar{transform:translate(-50%,70px)}
+@media (prefers-reduced-motion:reduce){.nav,.bar{transition:none}}
+.bd{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--b0);color:#fff;font-size:.66rem;font-weight:800;display:grid;place-items:center;font-style:normal}
+/* filtros */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--glass-b);background:var(--glass);color:var(--text);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 var(--rim)}
+.tabs button.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 10px;padding:20px 12px;border-radius:26px}
+.n{position:relative;aspect-ratio:1;border-radius:50%;border:0;color:#131A40;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;background:radial-gradient(circle at 32% 26%,#fff 0 16%,var(--ball) 50%,var(--ball2) 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -6px 10px rgba(47,69,240,.14),0 5px 12px rgba(19,26,64,.2)}
+.n[data-c="0"]{outline:2px dashed var(--b0);outline-offset:3px}
+.n[data-c="4"],.n[data-c="5"]{outline:3px solid var(--b4);outline-offset:2px}
+.n.sel{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 10%,transparent 30%),linear-gradient(145deg,#6A7FFF,#2F45F0 55%,#1B2AB0);color:#fff;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -6px 10px rgba(10,16,90,.35),0 7px 16px rgba(47,69,240,.45)}
+@media (prefers-reduced-motion:no-preference){.n{transition:transform .12s}.n.sel{transform:scale(1.07)}}
+.n i{position:absolute;top:-8px;right:-7px;font-style:normal;font-size:.75rem;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--bn);color:var(--bn-t);box-shadow:0 0 0 2px var(--ringc)}
+.n i.z{background:var(--b0);color:#fff}
+.n i.h{background:var(--b4);color:#131A40}
+.legend{display:flex;gap:12px;font-size:.75rem;color:var(--muted);margin:10px 2px;flex-wrap:wrap}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* barra de seleção */
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:560px;padding:8px 12px;border-radius:22px;z-index:19}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;margin-bottom:4px}
+.top strong{font-size:.95rem}
+.chips{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;min-height:30px;margin-bottom:6px;scrollbar-width:none}
+.chips span{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;font-size:.8rem;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.7) 0 10%,transparent 30%),linear-gradient(145deg,#6A7FFF,#2F45F0);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 3px 8px rgba(47,69,240,.35)}
+.chips em{color:var(--muted);font-size:.82rem;font-style:normal}
+#bal{white-space:nowrap;overflow-x:auto;margin-bottom:4px;scrollbar-width:none}
+.bar.e #chips,.bar.e #bal,.bar.e #clr,.bar.e #add{display:none}
+.lnk{border:1px solid var(--glass-b);background:var(--glass-hi);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 var(--rim);white-space:nowrap}
+/* botões */
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act button,.act a{flex:1;min-width:30%;text-align:center;padding:11px 8px;border-radius:14px;border:1px solid var(--glass-b);background:var(--glass-hi);color:var(--text);box-shadow:inset 0 1px 0 var(--rim);font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:none}
+.bar .act button{padding:8px 6px;font-size:.8rem;min-width:0}
+.act .p{background:linear-gradient(145deg,#5B72FF,#2F45F0 60%,#1B2AB0);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(47,69,240,.4)}
+.act button:active,.act a:active,.stp:active,.nav button:active{transform:scale(.97)}
+:is(button,select,textarea,input,summary,a):focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+/* painéis */
+.pnl{padding:16px;border-radius:24px;margin-top:14px}
+.pnl h2{font-size:1.1rem;margin:0 0 8px}
+details.gl{border-radius:18px;padding:12px 14px;font-size:.85rem;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+#hl div{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--bar)}
+#hl b{width:40px;color:var(--muted);font-weight:600}
+#hl span{font-weight:700;width:22px;text-align:center}
+/* carrinho */
+#cart h2{font-size:1.15rem;padding-bottom:14px;border-bottom:2px dashed var(--bar);margin-bottom:6px}
+.g{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bar);font-size:.85rem}
+.g strong{color:var(--sel);font-variant-numeric:tabular-nums}
+.g .nums{margin-top:3px;font-weight:700;font-size:.95rem;letter-spacing:.02em;word-break:break-word;font-variant-numeric:tabular-nums}
+.g button{border:0;background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;padding:4px 8px}
+.tt{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:1rem;border-top:2px dashed var(--bar);margin-top:6px}
+.tt strong{font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bol{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;padding-bottom:12px;flex-wrap:wrap}
+input[type=number],#th,select,textarea{background:var(--field);color:var(--text);border:1px solid var(--glass-b);border-radius:10px;font:inherit}
+#pp,.gn input[type=number]{width:70px;padding:6px;text-align:center}
+#th{padding:3px 6px}
+textarea{width:100%;padding:10px;margin-bottom:8px}
+input[type=checkbox]{accent-color:var(--sel);width:18px;height:18px}
+.gn{padding:16px;border-radius:24px;display:grid;gap:12px}
+.gn label{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;gap:10px}
+.gn .ck{justify-content:flex-start}
+/* comparação */
+.seg{display:flex;padding:4px;border-radius:16px;gap:2px;margin:6px 0 4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:12px;padding:9px 6px;font-weight:600;font-size:.84rem;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--glass-hi);color:var(--text);box-shadow:inset 0 1px 0 var(--rim),0 2px 8px rgba(19,26,64,.14)}
+.ov{overflow-x:auto}
+.mx{border-collapse:collapse;font-size:.75rem;margin-top:6px}
+.mx th,.mx td{padding:4px 7px;text-align:center;border:1px solid var(--bar)}
+.mx td.m{background:var(--sel);color:#fff;font-weight:700}
+.mx td.d{color:var(--muted)}
+.cg{border-top:1px solid var(--bar);padding:10px 0}
+.cg h3{font-size:.88rem;margin:0 0 8px}
+.cg details{padding:4px 0;font-size:.8rem}
+.sm{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px;font-size:.78rem}
+.sm span{background:var(--field);border:1px solid var(--glass-b);border-radius:8px;padding:3px 8px}
+.sm span.hi,.cr i.h{background:var(--sel);color:#fff;border-color:var(--sel)}
+.cr{display:flex;gap:5px;align-items:center;padding:4px 0;font-size:.78rem;flex-wrap:wrap}
+.cr b{width:96px;color:var(--muted);font-weight:600}
+.cr i{font-style:normal;font-weight:600;padding:1px 5px;border-radius:6px;color:var(--muted)}
+.cr i.h{color:#fff}
+.cr em{font-style:normal;font-weight:700;margin-left:auto}
+/* apoio */
+.donate h2,.dl h2{display:flex;align-items:center;gap:8px;font-size:1.1rem;margin:0 0 8px}
+.donate .msg,.dl .msg{margin:0 0 12px}
+.dn-k{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.dn-l{font-size:.74rem;font-weight:600;color:var(--muted)}
+.pixk{display:block;padding:11px 12px;border-radius:12px;background:var(--field);border:1px solid var(--bar);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;word-break:break-all;user-select:all;-webkit-user-select:all;color:var(--text)}
+.donate .act{margin-bottom:12px}
+.qrw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 14px}
+.qr{display:block;width:min(224px,72%);height:auto;aspect-ratio:1;border-radius:18px;background:#fff;border:1px solid var(--glass-b);box-shadow:0 8px 22px rgba(19,26,64,.18)}
+.qr.sm{width:min(168px,56%)}
+.fn{margin:16px 2px 0;font-size:.75rem}
+.about ul,.dl ul{margin:0 0 12px;padding-left:20px;font-size:.88rem;line-height:1.5}
+.about li,.dl li{margin-bottom:4px}
+.warn{border:1px solid var(--glass-b);background:var(--field);border-radius:14px;padding:10px 12px;font-size:.84rem;line-height:1.45;margin-bottom:12px}
+/* janelas */
+dialog{border:1px solid var(--glass-b);border-radius:28px;background:var(--dlg);color:var(--text);padding:0;width:min(calc(100vw - 32px),440px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:inset 0 1px 0 var(--rim),0 24px 60px rgba(8,12,40,.45);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+dialog::backdrop{background:rgba(10,14,40,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.dl{padding:22px 20px 20px}
+.dl .act{margin-top:4px}
+.dl-t{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dl-t h2{margin:0;font-size:1.3rem;letter-spacing:-.02em}
+/* aviso inicial: logo com aura, confete e entrada em cascata */
+#intro .dl{position:relative;padding-top:26px}
+.in-hero{position:relative;display:grid;place-items:center;height:112px;margin-bottom:6px}
+.in-hero .logo{position:relative;width:88px;height:88px;border-radius:24px;box-shadow:0 10px 30px rgba(47,69,240,.45)}
+.ring{position:absolute;width:120px;height:120px;border-radius:50%;background:conic-gradient(from 0deg,#FFC83D,#FF8FB3,#5B72FF,#3DD17A,#FFC83D);filter:blur(14px);opacity:.75}
+.in-t{text-align:center;justify-content:center;margin:0 0 4px;font-size:1.45rem;letter-spacing:-.02em}
+.in-k{text-align:center;margin:0 0 14px;font-size:.92rem;color:var(--muted)}
+.in-k b{color:var(--sel)}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.fx span{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0}
+.fx span:nth-child(odd){width:9px;height:9px;border-radius:50%}
+#intro .act .p{position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+dialog[open]{animation:dlgIn .55s cubic-bezier(.2,1.25,.4,1) both}
+dialog[open]::backdrop{animation:bdIn .35s ease both}
+dialog.out{animation:dlgOut .22s ease-in forwards}
+dialog.out::backdrop{animation:bdOut .22s ease-in forwards}
+#intro[open] .dl>:not(.fx){animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
+#intro[open] .dl>:nth-child(3){animation-delay:.12s}#intro[open] .dl>:nth-child(4){animation-delay:.18s}#intro[open] .dl>:nth-child(5){animation-delay:.24s}#intro[open] .dl>:nth-child(6){animation-delay:.3s}#intro[open] .dl>:nth-child(7){animation-delay:.38s}#intro[open] .dl>:nth-child(8){animation-delay:.44s}#intro[open] .dl>:nth-child(9){animation-delay:.5s}
+#intro[open] li{animation:rise .45s cubic-bezier(.2,.9,.3,1) both}
+#intro[open] li:nth-child(1){animation-delay:.34s}#intro[open] li:nth-child(2){animation-delay:.42s}#intro[open] li:nth-child(3){animation-delay:.5s}
+#intro[open] .in-hero .logo{animation:pop .75s .08s cubic-bezier(.2,1.6,.4,1) both,bob 3.2s 1s ease-in-out infinite}
+#intro[open] .ring{animation:spin 6s linear infinite,glow 2.4s ease-in-out infinite alternate}
+.fx span{animation:fall 1.9s ease-in forwards}
+#intro .act .p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-110%);animation:shine 2.8s 1.3s ease-in-out infinite}
+@keyframes dlgIn{from{opacity:0;transform:translateY(46px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(24px) scale(.94)}}
+@keyframes bdIn{from{opacity:0}}@keyframes bdOut{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-25deg)}60%{opacity:1}100%{transform:none}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{from{opacity:.55;scale:.92}to{opacity:.9;scale:1.06}}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),340px) rotate(var(--r))}}
+@keyframes shine{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}}
+#rn{width:100%;padding:10px;font-size:16px;background:var(--field);color:var(--text);border:1px solid var(--glass-b);border-radius:10px;margin-top:4px}
+.win{border-radius:12px;padding:10px 12px;margin:4px 0 8px;background:linear-gradient(145deg,#5B72FF,#2F45F0 60%,#1B2AB0);color:#fff;font-weight:700}
+.g small{display:block;margin-top:2px}
+.ga{display:flex;flex-direction:column;gap:2px}
+.ga button{min-width:40px;min-height:36px}
+.bar.ed #rnd{display:none}
+.bv{display:grid;gap:6px;margin:0 0 12px}
+.bv div{padding:9px 11px;border-radius:12px;background:var(--field);border:1px solid var(--glass-b);border-left:4px solid var(--b0);font-size:.84rem;line-height:1.4}
+.bv div.ok{border-left-color:#22B864}
+#regras ul{margin:8px 0;padding-left:20px;line-height:1.5}
+#regras li{margin-bottom:4px}
+.rt{border-collapse:collapse;font-size:.84rem;margin:6px 0 8px}
+.rt th,.rt td{border:1px solid var(--bar);padding:5px 10px;text-align:left}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="lg" viewBox="0 0 120 120"><defs><linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F45F0"/><stop offset="1" stop-color="#0C1033"/></linearGradient><linearGradient id="igr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DD17A"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="igo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="url(#ibg)"/><path d="M26.9 24.9L33.8 26.1M24.9 28.1L28.9 33.8M21.1 28.9L19.9 35.8M17.9 26.9L12.2 30.9M17.1 23.1L10.2 21.9M19.1 19.9L15.1 14.2M22.9 19.1L24.1 12.2M26.1 21.1L31.8 17.1" stroke="#FF8FB3" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="22" cy="24" r="2" fill="#fff"/><path d="M104.0 20.0L113.0 20.0M102.9 23.5L110.1 28.8M99.9 25.7L102.6 34.3M96.1 25.7L93.4 34.3M93.1 23.5L85.9 28.8M92.0 20.0L83.0 20.0M93.1 16.5L85.9 11.2M96.1 14.3L93.4 5.7M99.9 14.3L102.6 5.7M102.9 16.5L110.1 11.2" stroke="#FFC83D" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="98" cy="20" r="2.2" fill="#fff"/><path d="M20.9 98.8L25.7 100.1M19.5 100.6L22.0 104.9M17.2 100.9L15.9 105.7M15.4 99.5L11.1 102.0M15.1 97.2L10.3 95.9M16.5 95.4L14.0 91.1M18.8 95.1L20.1 90.3M20.6 96.5L24.9 94.0" stroke="#FFC83D" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M106.0 88.0L111.0 88.0M105.1 90.1L108.7 93.7M103.0 91.0L103.0 96.0M100.9 90.1L97.3 93.7M100.0 88.0L95.0 88.0M100.9 85.9L97.3 82.3M103.0 85.0L103.0 80.0M105.1 85.9L108.7 82.3" stroke="#FF8FB3" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M52 5L53.4 8.6L57 10L53.4 11.4L52 15L50.6 11.4L47 10L50.6 8.6Z" fill="#fff"/><path d="M110 52L111.12 54.88L114 56L111.12 57.12L110 60L108.88 57.12L106 56L108.88 54.88Z" fill="#fff"/><path d="M10 56.5L10.98 59.02L13.5 60L10.98 60.98L10 63.5L9.02 60.98L6.5 60L9.02 59.02Z" fill="#FFE08A"/><path d="M60 66 Q66 98 88 110" fill="none" stroke="#0F7A38" stroke-width="6" stroke-linecap="round"/><g transform="translate(60 62) scale(1.12) translate(-60 -62)" fill="url(#igr)" stroke="#0F7A38" stroke-width="2.4" stroke-linejoin="round"><g transform="rotate(0 60 62)"><path d="M60 62 L44 46 C34 36 46 18 60 28 C74 18 86 36 76 46 Z"/></g><g transform="rotate(90 60 62)"><path d="M60 62 L44 46 C34 36 46 18 60 28 C74 18 86 36 76 46 Z"/></g><g transform="rotate(180 60 62)"><path d="M60 62 L44 46 C34 36 46 18 60 28 C74 18 86 36 76 46 Z"/></g><g transform="rotate(270 60 62)"><path d="M60 62 L44 46 C34 36 46 18 60 28 C74 18 86 36 76 46 Z"/></g></g><circle cx="60" cy="62" r="17" fill="url(#igo)" stroke="#fff" stroke-width="2.5"/><text x="60" y="68" text-anchor="middle" font-family="Poppins,Arial Black,Arial,sans-serif" font-weight="800" font-size="17" fill="#131A40">1bi</text></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="qr" viewBox="0 0 61 61"><rect width="61" height="61" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h2v1h-2zM21 4h4v1h-4zM28 4h1v1h-1zM32 4h1v1h-1zM34 4h2v1h-2zM39 4h1v1h-1zM44 4h1v1h-1zM46 4h1v1h-1zM50 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM19 5h1v1h-1zM21 5h3v1h-3zM27 5h3v1h-3zM31 5h1v1h-1zM33 5h1v1h-1zM38 5h2v1h-2zM41 5h3v1h-3zM45 5h3v1h-3zM50 5h1v1h-1zM56 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM28 6h1v1h-1zM33 6h2v1h-2zM36 6h1v1h-1zM39 6h1v1h-1zM41 6h1v1h-1zM47 6h1v1h-1zM50 6h1v1h-1zM52 6h3v1h-3zM56 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM21 7h2v1h-2zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM33 7h2v1h-2zM37 7h2v1h-2zM40 7h1v1h-1zM46 7h1v1h-1zM48 7h1v1h-1zM50 7h1v1h-1zM52 7h3v1h-3zM56 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM16 8h3v1h-3zM20 8h5v1h-5zM26 8h9v1h-9zM36 8h2v1h-2zM39 8h3v1h-3zM45 8h2v1h-2zM50 8h1v1h-1zM52 8h3v1h-3zM56 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h2v1h-2zM28 9h1v1h-1zM32 9h1v1h-1zM37 9h2v1h-2zM40 9h1v1h-1zM42 9h5v1h-5zM50 9h1v1h-1zM56 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM44 10h1v1h-1zM46 10h1v1h-1zM48 10h1v1h-1zM50 10h7v1h-7zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h2v1h-2zM32 11h1v1h-1zM34 11h1v1h-1zM37 11h2v1h-2zM42 11h1v1h-1zM44 11h3v1h-3zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM22 12h2v1h-2zM25 12h1v1h-1zM28 12h5v1h-5zM35 12h2v1h-2zM39 12h2v1h-2zM43 12h1v1h-1zM45 12h2v1h-2zM48 12h1v1h-1zM50 12h5v1h-5zM8 13h2v1h-2zM11 13h1v1h-1zM14 13h2v1h-2zM19 13h1v1h-1zM21 13h3v1h-3zM26 13h1v1h-1zM28 13h1v1h-1zM31 13h2v1h-2zM34 13h1v1h-1zM36 13h2v1h-2zM40 13h1v1h-1zM43 13h1v1h-1zM46 13h2v1h-2zM49 13h1v1h-1zM52 13h1v1h-1zM56 13h1v1h-1zM5 14h1v1h-1zM9 14h3v1h-3zM14 14h3v1h-3zM18 14h4v1h-4zM25 14h1v1h-1zM27 14h1v1h-1zM33 14h1v1h-1zM35 14h2v1h-2zM38 14h1v1h-1zM40 14h1v1h-1zM42 14h4v1h-4zM47 14h1v1h-1zM50 14h1v1h-1zM52 14h4v1h-4zM5 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM20 15h1v1h-1zM24 15h5v1h-5zM31 15h2v1h-2zM34 15h4v1h-4zM39 15h1v1h-1zM44 15h5v1h-5zM50 15h2v1h-2zM55 15h1v1h-1zM4 16h3v1h-3zM8 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM15 16h3v1h-3zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM33 16h2v1h-2zM40 16h1v1h-1zM43 16h1v1h-1zM47 16h2v1h-2zM52 16h4v1h-4zM4 17h6v1h-6zM11 17h2v1h-2zM15 17h3v1h-3zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h5v1h-5zM32 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM39 17h2v1h-2zM43 17h2v1h-2zM46 17h1v1h-1zM49 17h1v1h-1zM52 17h1v1h-1zM56 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h4v1h-4zM15 18h6v1h-6zM24 18h2v1h-2zM27 18h1v1h-1zM31 18h1v1h-1zM33 18h3v1h-3zM38 18h5v1h-5zM47 18h2v1h-2zM50 18h1v1h-1zM52 18h1v1h-1zM55 18h1v1h-1zM4 19h1v1h-1zM7 19h3v1h-3zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h5v1h-5zM28 19h2v1h-2zM33 19h1v1h-1zM35 19h2v1h-2zM44 19h1v1h-1zM56 19h1v1h-1zM5 20h1v1h-1zM8 20h3v1h-3zM13 20h1v1h-1zM18 20h2v1h-2zM22 20h1v1h-1zM24 20h1v1h-1zM30 20h1v1h-1zM35 20h1v1h-1zM38 20h6v1h-6zM45 20h4v1h-4zM52 20h4v1h-4zM5 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h2v1h-2zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h4v1h-4zM37 21h1v1h-1zM39 21h3v1h-3zM46 21h1v1h-1zM49 21h1v1h-1zM51 21h1v1h-1zM53 21h4v1h-4zM6 22h2v1h-2zM9 22h2v1h-2zM14 22h7v1h-7zM22 22h3v1h-3zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM37 22h1v1h-1zM39 22h2v1h-2zM42 22h2v1h-2zM45 22h1v1h-1zM50 22h1v1h-1zM52 22h1v1h-1zM54 22h1v1h-1zM5 23h3v1h-3zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM18 23h3v1h-3zM25 23h5v1h-5zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM44 23h1v1h-1zM46 23h1v1h-1zM48 23h2v1h-2zM51 23h1v1h-1zM53 23h1v1h-1zM4 24h2v1h-2zM7 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h3v1h-3zM19 24h1v1h-1zM21 24h3v1h-3zM26 24h1v1h-1zM30 24h6v1h-6zM37 24h4v1h-4zM43 24h1v1h-1zM45 24h5v1h-5zM52 24h4v1h-4zM4 25h1v1h-1zM9 25h1v1h-1zM11 25h2v1h-2zM15 25h1v1h-1zM17 25h4v1h-4zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h2v1h-2zM31 25h1v1h-1zM33 25h2v1h-2zM36 25h2v1h-2zM39 25h1v1h-1zM43 25h2v1h-2zM46 25h1v1h-1zM52 25h1v1h-1zM56 25h1v1h-1zM4 26h1v1h-1zM10 26h1v1h-1zM13 26h2v1h-2zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h2v1h-2zM25 26h1v1h-1zM28 26h2v1h-2zM32 26h1v1h-1zM37 26h6v1h-6zM45 26h1v1h-1zM48 26h3v1h-3zM52 26h4v1h-4zM4 27h1v1h-1zM6 27h3v1h-3zM12 27h5v1h-5zM18 27h1v1h-1zM20 27h2v1h-2zM25 27h1v1h-1zM27 27h1v1h-1zM31 27h3v1h-3zM36 27h1v1h-1zM38 27h1v1h-1zM40 27h1v1h-1zM44 27h1v1h-1zM47 27h1v1h-1zM55 27h1v1h-1zM4 28h2v1h-2zM8 28h7v1h-7zM16 28h3v1h-3zM21 28h2v1h-2zM24 28h2v1h-2zM28 28h5v1h-5zM34 28h2v1h-2zM39 28h2v1h-2zM42 28h2v1h-2zM46 28h9v1h-9zM5 29h4v1h-4zM12 29h5v1h-5zM23 29h1v1h-1zM26 29h3v1h-3zM32 29h6v1h-6zM41 29h1v1h-1zM43 29h1v1h-1zM46 29h3v1h-3zM52 29h1v1h-1zM55 29h2v1h-2zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM24 30h2v1h-2zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM38 30h1v1h-1zM40 30h4v1h-4zM45 30h1v1h-1zM48 30h1v1h-1zM50 30h1v1h-1zM52 30h1v1h-1zM4 31h5v1h-5zM12 31h2v1h-2zM16 31h1v1h-1zM18 31h1v1h-1zM21 31h2v1h-2zM24 31h5v1h-5zM32 31h1v1h-1zM34 31h2v1h-2zM37 31h1v1h-1zM39 31h4v1h-4zM44 31h1v1h-1zM48 31h1v1h-1zM52 31h1v1h-1zM56 31h1v1h-1zM4 32h3v1h-3zM8 32h5v1h-5zM14 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h2v1h-2zM24 32h2v1h-2zM28 32h5v1h-5zM37 32h5v1h-5zM43 32h1v1h-1zM46 32h10v1h-10zM6 33h2v1h-2zM11 33h1v1h-1zM13 33h1v1h-1zM15 33h4v1h-4zM20 33h1v1h-1zM22 33h2v1h-2zM26 33h2v1h-2zM29 33h2v1h-2zM32 33h1v1h-1zM34 33h2v1h-2zM37 33h1v1h-1zM40 33h2v1h-2zM46 33h1v1h-1zM50 33h1v1h-1zM52 33h1v1h-1zM56 33h1v1h-1zM4 34h2v1h-2zM7 34h1v1h-1zM9 34h2v1h-2zM14 34h3v1h-3zM18 34h1v1h-1zM20 34h4v1h-4zM25 34h1v1h-1zM28 34h3v1h-3zM32 34h2v1h-2zM38 34h1v1h-1zM40 34h1v1h-1zM42 34h1v1h-1zM45 34h1v1h-1zM47 34h1v1h-1zM49 34h1v1h-1zM53 34h3v1h-3zM7 35h2v1h-2zM11 35h2v1h-2zM14 35h1v1h-1zM16 35h3v1h-3zM20 35h2v1h-2zM24 35h2v1h-2zM30 35h2v1h-2zM33 35h1v1h-1zM35 35h2v1h-2zM39 35h1v1h-1zM43 35h3v1h-3zM47 35h2v1h-2zM50 35h4v1h-4zM55 35h1v1h-1zM8 36h9v1h-9zM20 36h2v1h-2zM28 36h4v1h-4zM40 36h1v1h-1zM42 36h1v1h-1zM45 36h2v1h-2zM48 36h2v1h-2zM51 36h1v1h-1zM54 36h1v1h-1zM5 37h1v1h-1zM7 37h2v1h-2zM11 37h1v1h-1zM13 37h2v1h-2zM19 37h2v1h-2zM22 37h3v1h-3zM27 37h1v1h-1zM31 37h1v1h-1zM33 37h1v1h-1zM35 37h2v1h-2zM41 37h1v1h-1zM46 37h1v1h-1zM52 37h1v1h-1zM56 37h1v1h-1zM6 38h1v1h-1zM10 38h1v1h-1zM12 38h2v1h-2zM15 38h1v1h-1zM18 38h1v1h-1zM22 38h4v1h-4zM28 38h1v1h-1zM34 38h5v1h-5zM40 38h1v1h-1zM45 38h1v1h-1zM47 38h3v1h-3zM55 38h1v1h-1zM4 39h1v1h-1zM6 39h2v1h-2zM9 39h1v1h-1zM11 39h1v1h-1zM14 39h2v1h-2zM18 39h6v1h-6zM25 39h2v1h-2zM29 39h1v1h-1zM34 39h1v1h-1zM36 39h2v1h-2zM44 39h1v1h-1zM47 39h1v1h-1zM50 39h1v1h-1zM52 39h1v1h-1zM55 39h2v1h-2zM4 40h1v1h-1zM7 40h5v1h-5zM15 40h1v1h-1zM20 40h1v1h-1zM22 40h4v1h-4zM28 40h1v1h-1zM31 40h1v1h-1zM34 40h2v1h-2zM37 40h1v1h-1zM39 40h3v1h-3zM43 40h1v1h-1zM46 40h1v1h-1zM51 40h1v1h-1zM53 40h3v1h-3zM4 41h1v1h-1zM6 41h2v1h-2zM9 41h1v1h-1zM11 41h2v1h-2zM18 41h1v1h-1zM20 41h2v1h-2zM23 41h2v1h-2zM26 41h2v1h-2zM29 41h3v1h-3zM33 41h2v1h-2zM37 41h1v1h-1zM40 41h2v1h-2zM43 41h1v1h-1zM46 41h1v1h-1zM49 41h2v1h-2zM52 41h2v1h-2zM55 41h2v1h-2zM6 42h1v1h-1zM9 42h2v1h-2zM12 42h2v1h-2zM17 42h2v1h-2zM22 42h1v1h-1zM24 42h2v1h-2zM32 42h1v1h-1zM37 42h1v1h-1zM39 42h2v1h-2zM42 42h2v1h-2zM45 42h1v1h-1zM48 42h1v1h-1zM4 43h1v1h-1zM7 43h1v1h-1zM9 43h1v1h-1zM12 43h3v1h-3zM16 43h1v1h-1zM18 43h2v1h-2zM22 43h1v1h-1zM24 43h1v1h-1zM29 43h1v1h-1zM31 43h1v1h-1zM34 43h3v1h-3zM38 43h1v1h-1zM41 43h1v1h-1zM44 43h4v1h-4zM49 43h2v1h-2zM52 43h2v1h-2zM56 43h1v1h-1zM5 44h1v1h-1zM10 44h1v1h-1zM15 44h1v1h-1zM17 44h1v1h-1zM19 44h2v1h-2zM25 44h1v1h-1zM29 44h1v1h-1zM33 44h2v1h-2zM37 44h4v1h-4zM43 44h1v1h-1zM49 44h1v1h-1zM51 44h1v1h-1zM54 44h2v1h-2zM4 45h2v1h-2zM11 45h2v1h-2zM14 45h1v1h-1zM16 45h2v1h-2zM19 45h2v1h-2zM22 45h1v1h-1zM27 45h2v1h-2zM30 45h1v1h-1zM33 45h3v1h-3zM46 45h2v1h-2zM50 45h3v1h-3zM56 45h1v1h-1zM4 46h2v1h-2zM7 46h6v1h-6zM15 46h3v1h-3zM20 46h2v1h-2zM32 46h1v1h-1zM37 46h3v1h-3zM41 46h3v1h-3zM45 46h1v1h-1zM48 46h2v1h-2zM51 46h1v1h-1zM55 46h1v1h-1zM5 47h2v1h-2zM12 47h1v1h-1zM14 47h1v1h-1zM16 47h2v1h-2zM19 47h3v1h-3zM23 47h1v1h-1zM26 47h5v1h-5zM33 47h1v1h-1zM36 47h2v1h-2zM39 47h1v1h-1zM44 47h4v1h-4zM50 47h2v1h-2zM55 47h1v1h-1zM7 48h1v1h-1zM10 48h1v1h-1zM15 48h1v1h-1zM17 48h3v1h-3zM22 48h4v1h-4zM28 48h6v1h-6zM35 48h1v1h-1zM37 48h1v1h-1zM40 48h1v1h-1zM42 48h2v1h-2zM46 48h1v1h-1zM48 48h8v1h-8zM12 49h1v1h-1zM15 49h1v1h-1zM20 49h1v1h-1zM23 49h1v1h-1zM26 49h3v1h-3zM32 49h1v1h-1zM34 49h1v1h-1zM36 49h2v1h-2zM40 49h1v1h-1zM43 49h1v1h-1zM46 49h1v1h-1zM48 49h1v1h-1zM52 49h1v1h-1zM55 49h2v1h-2zM4 50h7v1h-7zM13 50h1v1h-1zM15 50h2v1h-2zM21 50h1v1h-1zM26 50h1v1h-1zM28 50h1v1h-1zM30 50h1v1h-1zM32 50h1v1h-1zM38 50h1v1h-1zM42 50h2v1h-2zM45 50h1v1h-1zM47 50h2v1h-2zM50 50h1v1h-1zM52 50h1v1h-1zM4 51h1v1h-1zM10 51h1v1h-1zM12 51h1v1h-1zM15 51h5v1h-5zM21 51h1v1h-1zM23 51h1v1h-1zM25 51h2v1h-2zM28 51h1v1h-1zM32 51h1v1h-1zM34 51h1v1h-1zM44 51h1v1h-1zM46 51h1v1h-1zM48 51h1v1h-1zM52 51h1v1h-1zM4 52h1v1h-1zM6 52h3v1h-3zM10 52h1v1h-1zM12 52h2v1h-2zM15 52h2v1h-2zM18 52h2v1h-2zM23 52h2v1h-2zM26 52h1v1h-1zM28 52h5v1h-5zM35 52h3v1h-3zM40 52h1v1h-1zM42 52h2v1h-2zM46 52h1v1h-1zM48 52h9v1h-9zM4 53h1v1h-1zM6 53h3v1h-3zM10 53h1v1h-1zM12 53h1v1h-1zM16 53h3v1h-3zM21 53h2v1h-2zM24 53h2v1h-2zM27 53h3v1h-3zM34 53h1v1h-1zM36 53h1v1h-1zM39 53h1v1h-1zM41 53h1v1h-1zM43 53h2v1h-2zM46 53h3v1h-3zM50 53h2v1h-2zM53 53h1v1h-1zM55 53h2v1h-2zM4 54h1v1h-1zM6 54h3v1h-3zM10 54h1v1h-1zM12 54h1v1h-1zM14 54h13v1h-13zM28 54h6v1h-6zM35 54h2v1h-2zM39 54h1v1h-1zM42 54h1v1h-1zM45 54h1v1h-1zM49 54h1v1h-1zM52 54h2v1h-2zM55 54h2v1h-2zM4 55h1v1h-1zM10 55h1v1h-1zM17 55h1v1h-1zM20 55h1v1h-1zM25 55h1v1h-1zM30 55h1v1h-1zM34 55h1v1h-1zM36 55h1v1h-1zM38 55h3v1h-3zM44 55h4v1h-4zM52 55h1v1h-1zM55 55h1v1h-1zM4 56h7v1h-7zM12 56h1v1h-1zM14 56h3v1h-3zM20 56h1v1h-1zM23 56h2v1h-2zM27 56h2v1h-2zM31 56h1v1h-1zM33 56h3v1h-3zM37 56h1v1h-1zM39 56h2v1h-2zM42 56h2v1h-2zM46 56h1v1h-1zM49 56h2v1h-2zM52 56h3v1h-3z"/></symbol></svg>
+<div class="bgfx" aria-hidden="true"></div>
+<main>
+<header class="tbar gl"><svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo Trevo da Virada"><use href="#lg"/></svg><p class="tb-t">Trevo da Virada</p><span class="hcd" role="timer" aria-label="Tempo até o sorteio"><i class="dot" aria-hidden="true"></i><span id="hcd"></span><span id="hcm"></span></span><button class="ib ap" data-go="apoie" aria-label="Apoie o projeto"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Apoie</span></button></header>
+
+<section id="s-inicio" class="scr">
+<h1 class="sh">Organize seus jogos para a virada</h1>
+<p class="sub">Escolha números com o histórico na mão, monte o carrinho e divida o bolão. Tudo fica salvo só neste aparelho.</p>
+<section class="prize" aria-label="Prêmio da Mega da Virada 2026"><div class="pz-k">Prêmio estimado da Mega da Virada 2026</div><div class="pz-v">R$ 1 bilhão</div><p class="pz-s">Valor estimado pela Caixa, que pode passar disso. O prêmio não acumula: se ninguém acertar as 6 dezenas, ele vai para a faixa seguinte.</p><div class="pz-k">Faltam para o sorteio</div><div class="cdg" role="timer" aria-label="Contagem regressiva para o sorteio"><div class="cdt"><b id="cdd">0</b><span>dias</span></div><div class="cdt"><b id="cdh">00</b><span>horas</span></div><div class="cdt"><b id="cdm">00</b><span>min</span></div><div class="cdt"><b id="cds">00</b><span>seg</span></div></div><div class="pz-i"><span>Sorteio: 1º/01/2027, 11h</span><span>Apostas até 22h de 31/12</span><span>Aposta simples: R$ 6</span></div><div class="pz-c" id="cd2"></div></section>
+<div class="list">
+<button class="stp gl" data-go="numeros"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span><span><b>Escolher números</b><small>Veja quantas vezes cada dezena saiu desde 2009 e toque para escolher.</small></span><span class="ch" aria-hidden="true">›</span></button>
+<button class="stp gl" data-go="gerador"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9L11 18.5l-1.9-5.6L3.5 11l5.6-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span><b>Gerar jogos</b><small>Crie jogos por regras e já coloque no carrinho.</small></span><span class="ch" aria-hidden="true">›</span></button>
+<button class="stp gl" data-go="carrinho"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10.5l2-8H7"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></span><span><b>Carrinho</b><small id="hs">Veja o preço, divida o bolão e copie seus jogos.</small></span><span class="ch" aria-hidden="true">›</span></button>
+<button class="stp gl" data-go="comparar"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="13" rx="2"/><path d="M8.5 3.5h9a3 3 0 0 1 3 3v9"/></svg></span><span><b>Comparar jogos</b><small>Veja como seus jogos teriam ido nos sorteios passados.</small></span><span class="ch" aria-hidden="true">›</span></button>
+</div>
+<section class="pnl gl donate-tz"><h2><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="color:var(--b0)" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Gostou do site?</h2><p class="msg">Ele é grátis e sem anúncios. Uma doação de qualquer valor ajuda a mantê-lo no ar.</p><div class="act"><button class="p" data-go="apoie">Quero ajudar</button></div></section>
+</section>
+
+<section id="s-numeros" class="scr" hidden>
+<h1 class="sh">Escolha seus números</h1>
+<p class="sub">Toque nos números para montar o seu jogo. O selo mostra quantas vezes cada um saiu nas 17 edições, de 2009 a 2025.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Ordenar números"><button data-o="num" class="on">Por número</button><button data-o="top">Mais sorteados</button><button data-o="low">Menos sorteados</button><button data-o="zero">Nunca saíram</button><button data-o="late">Mais atrasados</button></div>
+<p class="msg" id="si" style="margin:0 2px 8px"></p><div class="grid gl" id="grid"></div>
+<div class="legend"><span><b style="background:var(--b0)"></b>Nunca saiu</span><span><b style="background:var(--b4)"></b>4× ou mais</span><span><b style="background:var(--bn)"></b>1× a 3×</span></div>
+<details class="gl" id="hist"><summary>Ver os 17 sorteios (2009–2025)</summary><div id="hl"></div><p class="msg">Fonte: resultados oficiais da Caixa, conforme compilados pela imprensa. Não inclui a edição de 2026 (sorteio em 1º/01/2027). Cada dezena tem a mesma chance em todo sorteio, independente do histórico.</p></details>
+</section>
+
+<section id="s-gerador" class="scr" hidden>
+<h1 class="sh">Gerador de jogos</h1>
+<p class="sub">Gera jogos pelas regras que você escolher e já coloca no carrinho. É só uma ajuda para variar os números: todo jogo tem a mesma chance.</p>
+<div class="gn gl">
+<label>Quantos jogos <input id="g_q" type="number" min="1" max="20" value="3"></label>
+<label>Números por jogo <input id="g_n" type="number" min="6" max="20" value="6"></label>
+<label class="ck"><input id="g_p" type="checkbox" checked> Equilibrar pares e ímpares</label>
+<label class="ck"><input id="g_s" type="checkbox" checked> Sem números seguidos (ex.: 17 e 18)</label>
+<label class="ck"><input id="g_d" type="checkbox" checked> Jogos diferentes entre si (no máx. 2 iguais)</label>
+<label class="ck"><input id="g_z" type="checkbox"> Deixar de fora as dezenas que nunca saíram na Virada</label>
+<p class="msg" style="margin:-6px 0 0">Essas regras só mudam a cara dos jogos, não a chance: qualquer combinação de 6 números tem 1 chance em 50.063.860.</p>
+<div class="act"><button class="p" id="gen">Gerar e adicionar ao carrinho</button></div>
+<p class="msg" id="gm" role="status"></p>
+<div class="act" id="gmore" hidden><button data-go="carrinho">Ver o carrinho</button></div>
+</div>
+</section>
+
+<section id="s-carrinho" class="scr" hidden>
+<h1 class="sh">Seu carrinho</h1>
+<p class="sub">Confira os jogos, o preço e a divisão do bolão. Daqui você copia tudo para levar à lotérica ou ao app.</p>
+<section id="cart" class="pnl gl" style="margin-top:0"><h2>Jogos</h2><div id="cl"></div><div class="tt"><span>Total</span><strong id="tot">R$ 0,00</strong></div><p class="msg" id="odds" style="margin:0 0 8px"></p><div class="bol"><span>Dividir entre <input id="pp" type="number" min="1" max="500" value="1" aria-label="Número de pessoas"> pessoas</span><strong id="cota">R$ 0,00 cada</strong></div><div class="bv" id="bolv" aria-live="polite"></div><p class="msg" id="cpm" role="status"></p><div class="act"><button id="emp">Esvaziar</button><a id="wa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="p" id="cpy">Copiar todos os jogos</button></div><p class="msg" style="margin-top:12px">Preço por jogo, conforme a tabela da Caixa: 6 números = R$ 6, 7 = R$ 42, 8 = R$ 168, 9 = R$ 504, 10 = R$ 1.260, e assim por diante até 20 números = R$ 232.560. Aqui você só monta os jogos; a aposta é feita na lotérica ou no app Loterias Caixa, até as 22h de 31/12. O carrinho guarda até 300 jogos.</p><p class="msg">Bolão: a mensagem do WhatsApp leva os jogos, o total, a chance e o valor de cada pessoa. Quem receber pode colar a mensagem em Comparar › Parecidos entre si para ter os mesmos jogos e conferir depois do sorteio.</p></section>
+<details class="gl" id="regras"><summary>Regras do bolão oficial da Caixa</summary>
+<ul><li>O bolão oficial é registrado na lotérica, ou comprado em cotas prontas na lotérica e no app ou site Loterias Caixa. Cada participante recebe um recibo de cota próprio.</li>
+<li>O prêmio é dividido igualmente entre as cotas, e quem tem o recibo recebe a sua parte direto da Caixa.</li>
+<li>Valor mínimo do bolão: R$ 18,00.</li>
+<li>De 1 a 10 apostas por bolão, todas com a mesma quantidade de números.</li>
+<li>De 2 até o máximo de cotas da tabela, e cada cota precisa valer pelo menos a cota mínima.</li>
+<li>Tarifa: se o próprio grupo registrar o bolão na lotérica, não há tarifa. Cotas compradas prontas podem ter tarifa de serviço de até 35% sobre o valor da cota.</li>
+<li>Prazo: na lotérica, até as 22h de 31/12. Cotas online, até as 9h de 1º/01/2027.</li></ul>
+<table class="rt"><tr><th>Números por aposta</th><th>Cota mínima</th><th>Cotas</th></tr><tr><td>6</td><td>R$ 7,00</td><td>2 a 8</td></tr><tr><td>7</td><td>R$ 8,00</td><td>2 a 50</td></tr><tr><td>8 ou mais</td><td>R$ 8,00</td><td>2 a 100</td></tr></table>
+<p class="msg">Regras da Mega-Sena, que valem para a Mega da Virada, conforme publicadas pela imprensa em novembro e dezembro de 2026. A Caixa pode ajustar valores: confirme na lotérica antes de registrar o bolão.</p></details>
+<div class="act" style="margin-top:12px"><button data-go="numeros">Escolher mais números</button><button data-go="gerador">Gerar jogos</button></div>
+<section id="res" class="pnl gl"><h2>Conferir resultado</h2><p class="msg" style="margin:0 0 8px">Digite as 6 dezenas sorteadas para conferir todos os jogos do carrinho. Depois do sorteio de 1º/01, use as dezenas da Mega da Virada; antes disso, dá para testar com qualquer concurso.</p><label for="rn" class="msg">Dezenas sorteadas</label><input id="rn" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 04 15 23 38 41 57"><div class="act" style="margin-top:8px"><button class="p" id="rok">Conferir</button><button id="rtest">Testar com o concurso 3099</button><button id="rclr">Limpar</button></div><p class="msg" id="rm" role="status"></p><div id="rr"></div></section>
+</section>
+
+<section id="s-comparar" class="scr" hidden>
+<h1 class="sh">Comparar jogos</h1>
+<p class="sub">Só informativo. Os sorteios são independentes: o que já saiu não muda a chance do próximo.</p>
+<div class="seg gl" id="cmm" role="group" aria-label="Tipo de comparação"><button data-m="a" class="on">Como teriam ido</button><button data-m="b">Parecidos entre si</button></div>
+<div id="cm-a"><section id="cmp" class="pnl gl" style="margin-top:10px"><h2>Como seus jogos teriam ido</h2><p class="msg">Compara os jogos do carrinho com a Mega da Virada (2009–2025) e com os últimos 30 sorteios da Mega-Sena (concursos 3070 a 3099, de 14/10 a 15/12/2026; o 3099 foi o último antes da Virada). Em jogos com mais de 6 números, o acerto conta quantas dezenas sorteadas estavam no seu jogo; a premiação real depende das combinações.</p><div id="cm"></div></section></div>
+<div id="cm-b" hidden>
+<details class="gl" open><summary>Colar jogos (um por linha)</summary><textarea id="pt" rows="6" placeholder="1) 03 - 05 - 10 - 17 - 20 - 33" style="margin-top:10px"></textarea><div class="act"><button class="p" id="imp">Adicionar ao carrinho</button></div><p class="msg" id="impm" role="status"></p></details>
+<p class="msg" style="margin:12px 2px 0">Considerar parecidos a partir de <select id="th"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select> números iguais</p>
+<section id="cp" class="pnl gl" style="margin-top:10px"></section>
+</div>
+</section>
+
+<section id="s-apoie" class="scr" hidden>
+<h1 class="sh">Apoie o projeto</h1>
+<p class="sub">O Trevo da Virada é gratuito e não tem anúncios.</p>
+<section class="pnl gl donate" style="margin-top:0" aria-labelledby="dn-t"><h2 id="dn-t"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="color:var(--b0)" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Apoie o Trevo da Virada</h2><p class="msg">Se ele ajudou você, uma doação de qualquer valor por Pix ajuda a mantê-lo no ar. A doação é voluntária e não aumenta a chance de ganhar.</p><div class="qrw"><svg class="qr" viewBox="0 0 61 61" role="img" aria-label="QR Code do Pix"><use href="#qr"/></svg><span class="dn-l">Escaneie com o app do seu banco</span></div><div class="dn-k"><span class="dn-l">Ou copie a chave Pix (aleatória)</span><code class="pixk" id="pixk" translate="no">e09cc3e6-6b86-45f8-bdef-012a1ae50aeb</code></div><div class="act"><button class="p" id="pixcp">Copiar chave Pix</button></div><p class="msg">No app do seu banco, abra o Pix, escolha pagar com chave e cole a chave. Confira o nome de quem recebe antes de confirmar.</p></section>
+<section class="pnl gl about"><h2>Sobre este site</h2><ul><li>Mostra quantas vezes cada dezena saiu na Mega da Virada.</li><li>Monta o carrinho, calcula o preço e divide o bolão.</li><li>Compara seus jogos com sorteios passados, só por curiosidade.</li></ul><div class="warn">Site não oficial, sem vínculo com a Caixa Econômica Federal. Não vende nem registra apostas: a aposta é feita na lotérica ou no app Loterias Caixa, só para maiores de 18 anos. Jogue com moderação.</div><p class="msg">Seus jogos e ajustes ficam salvos só neste aparelho, no próprio navegador. Nada é enviado a nenhum servidor.</p><div class="act"><button id="showintro">Ver o aviso inicial</button><button id="wipe">Apagar meus dados neste aparelho</button></div></section>
+</section>
+</main>
+
+<div class="bar gl" id="bar" hidden><div>
+<div class="top"><strong id="cnt">0 selecionados</strong><button class="lnk" id="gc" data-go="carrinho">🛒 0 · R$ 0,00</button></div>
+<div class="msg" id="bal"></div><div class="chips" id="chips"></div>
+<div class="act"><button id="rnd">Sugestão aleatória</button><button id="clr">Limpar</button><button id="cxl" hidden>Cancelar edição</button><button class="p" id="add">Adicionar ao carrinho</button></div>
+</div></div>
+
+<nav class="nav gl" id="nav" aria-label="Telas do app">
+<button data-go="inicio" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10v9.5h13V10"/></svg><span>Início</span></button>
+<button data-go="numeros"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Números</span></button>
+<button data-go="gerador"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9L11 18.5l-1.9-5.6L3.5 11l5.6-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Gerador</span></button>
+<button data-go="carrinho"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10.5l2-8H7"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg><span>Carrinho</span><i class="bd" id="nbd" hidden>0</i></button>
+<button data-go="comparar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="13" rx="2"/><path d="M8.5 3.5h9a3 3 0 0 1 3 3v9"/></svg><span>Comparar</span></button>
+</nav>
+
+<dialog id="intro" aria-labelledby="in-t"><div class="dl">
+<div class="fx" aria-hidden="true"></div>
+<div class="in-hero" aria-hidden="true"><span class="ring"></span><svg class="logo" viewBox="0 0 120 120"><use href="#lg"/></svg></div>
+<h2 id="in-t" class="in-t">Antes de começar</h2>
+<p class="in-k">Prêmio estimado de <b>R$ 1 bilhão</b> · sorteio em 1º/01/2027, 11h</p>
+<p class="msg" style="font-size:.9rem">O Trevo da Virada é um organizador de jogos. Ele existe para você escolher e conferir seus números com calma.</p>
+<ul><li>Mostra quantas vezes cada dezena saiu nas 17 edições da Mega da Virada.</li><li>Monta o carrinho, calcula o preço de cada jogo e divide o bolão.</li><li>Compara seus jogos com sorteios passados, só por curiosidade.</li></ul>
+<div class="warn"><strong>Site não oficial, sem vínculo com a Caixa.</strong> Ele não vende nem registra apostas. Para apostar, use uma lotérica ou o app Loterias Caixa, até as 22h de 31/12, só para maiores de 18 anos. Nenhum número aumenta a chance de ganhar: todo jogo tem a mesma chance.</div>
+<p class="msg">O prêmio de R$ 1 bilhão é uma estimativa da Caixa. Seus jogos ficam salvos só neste aparelho.</p>
+<div class="act"><button class="p" data-close autofocus>Entendi, vamos lá</button></div>
+</div></dialog>
+
+<dialog id="dn" aria-labelledby="dh"><div class="dl">
+<div class="dl-t"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:var(--b0);flex:none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><h2 id="dh">Seus jogos foram copiados ✓</h2></div>
+<textarea id="dta" rows="6" readonly hidden aria-label="Seus jogos"></textarea>
+<p class="msg" style="font-size:.92rem">Este site é grátis, sem anúncios e feito com carinho. Se ele ajudou você a organizar a sorte, que tal pagar um cafezinho ao projeto? Qualquer valor ajuda a mantê-lo no ar.</p>
+<div class="qrw"><svg class="qr sm" viewBox="0 0 61 61" role="img" aria-label="QR Code do Pix"><use href="#qr"/></svg></div><div class="dn-k"><span class="dn-l">Chave Pix (aleatória)</span><code class="pixk" id="dk" translate="no"></code></div>
+<div class="act"><button class="p" id="pixcp2">Copiar chave Pix</button><button data-close>Agora não</button></div>
+<p class="msg" style="margin-top:12px">Doação voluntária: não aumenta a chance de ganhar. Confira o nome de quem recebe antes de confirmar.</p>
+</div></dialog>
+
+<script>
+const D=[[2009,[10,27,40,46,49,58]],[2010,[2,10,34,37,43,50]],[2011,[3,4,29,36,45,55]],[2012,[14,32,33,36,41,52]],[2013,[20,30,36,38,47,53]],[2014,[1,5,11,16,20,56]],[2015,[2,18,31,42,51,56]],[2016,[5,11,22,24,51,53]],[2017,[3,6,10,17,34,37]],[2018,[5,10,12,18,25,33]],[2019,[3,35,38,40,57,58]],[2020,[17,20,22,35,41,42]],[2021,[12,15,23,32,33,46]],[2022,[4,5,10,34,58,59]],[2023,[21,24,33,41,48,56]],[2024,[1,17,19,29,50,57]],[2025,[9,13,21,32,33,59]]];
+const C=Array(60).fill(0);D.forEach(d=>d[1].forEach(n=>C[n-1]++));
+const $=id=>document.getElementById(id),pad=n=>String(+n||0).padStart(2,"0");
+const SCR=["inicio","numeros","gerador","carrinho","comparar","apoie"];
+const ST={s:"inicio",o:"num",pp:1,th:3,cm:"a",g:{q:3,n:6,p:1,s:1,d:1,z:0},d:""};
+const cl=(v,a,b,d)=>{v=Math.floor(+v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+try{const x=JSON.parse(localStorage.getItem("mvs")||"{}");if(x&&typeof x==="object"){
+if(SCR.includes(x.s))ST.s=x.s;if(["num","top","low","zero","late"].includes(x.o))ST.o=x.o;
+const i=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
+ST.pp=i(x.pp,1,500,1);ST.th=i(x.th,2,4,3);ST.cm=x.cm==="b"?"b":"a";
+if(x.g&&typeof x.g==="object"){ST.g.q=i(x.g.q,1,20,3);ST.g.n=i(x.g.n,6,20,6);for(const k of ["p","s","d","z"])ST.g[k]=x.g[k]?1:0}
+if(typeof x.d==="string")ST.d=x.d.slice(0,4000)}}catch(e){}
+function saveSt(){try{localStorage.setItem("mvs",JSON.stringify(ST))}catch(e){}}
+let sel=new Set(),order=ST.o,edit=-1;
+try{const s=JSON.parse(localStorage.getItem("mv")||"[]");if(Array.isArray(s))sel=new Set(s.filter(n=>Number.isInteger(n)&&n>=1&&n<=60).slice(0,20))}catch(e){}
+function save(){try{localStorage.setItem("mv",JSON.stringify([...sel]))}catch(e){}}
+function render(){
+let l=C.map((c,i)=>({n:i+1,c}));
+if(order==="top")l.sort((a,b)=>b.c-a.c||a.n-b.n);
+if(order==="low")l.sort((a,b)=>a.c-b.c||a.n-b.n);
+if(order==="zero")l=l.filter(o=>o.c===0);
+if(order==="late")l.sort((a,b)=>gap(b.n)-gap(a.n)||a.n-b.n);
+const acaso="Com só 17 sorteios, essas diferenças são obra do acaso: toda dezena tem a mesma chance no próximo.";
+$("si").textContent=order==="zero"?"Dezenas que nunca saíram na Virada: "+l.length+". Isso não muda a chance delas: toda dezena tem a mesma chance em cada sorteio.":order==="late"?"Há quantas edições cada dezena não sai, as mais atrasadas primeiro. Com só 17 edições, isso não diz nada sobre o próximo sorteio.":order==="num"?"":acaso;
+$("grid").innerHTML=l.map(o=>`<button class="n${sel.has(o.n)?" sel":""}" data-n="${o.n}" data-c="${o.c}" aria-label="Número ${o.n}, saiu ${o.c} vezes" aria-pressed="${sel.has(o.n)}">${pad(o.n)}<i class="${o.c===0?"z":o.c>=4?"h":""}" aria-hidden="true">${o.c}×</i></button>`).join("");
+const a=[...sel].sort((x,y)=>x-y);
+$("bar").classList.toggle("e",a.length===0);
+$("cnt").textContent=a.length===0?"Escolha de 6 a 20 números":a.length+(a.length===1?" selecionado":" selecionados")+(a.length>=6?" · "+brl(preco(a.length)):" · mín. 6");
+const ed=edit>=0&&edit<cart.length;if(!ed)edit=-1;
+$("bar").classList.toggle("ed",ed);if(ed)$("cnt").textContent="Editando o jogo "+(edit+1)+" · "+$("cnt").textContent;
+$("add").textContent=ed?"Salvar jogo "+(edit+1):"Adicionar ao carrinho";$("cxl").hidden=!ed;
+$("bal").textContent=a.length>=2?bal(a):"";
+$("chips").innerHTML=a.length?a.map(n=>`<span>${pad(n)}</span>`).join(""):"<em>Nenhum número escolhido ainda</em>";
+}
+$("grid").onclick=e=>{const b=e.target.closest(".n");if(!b)return;const n=+b.dataset.n;
+if(sel.has(n))sel.delete(n);else if(sel.size<20)sel.add(n);else{$("cnt").textContent="Máximo de 20 números";return}
+save();render()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;order=b.dataset.o;ST.o=order;saveSt();
+document.querySelectorAll("#tabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});render()};
+$("clr").onclick=()=>{sel.clear();save();render()};
+$("cxl").onclick=()=>{edit=-1;sel=new Set();save();render();show("carrinho")};
+$("rnd").onclick=()=>{sel=new Set();while(sel.size<6)sel.add(1+Math.floor(Math.random()*60));save();render()};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const preco=n=>comb(n,6)*6;
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let cart=[];
+try{const c=JSON.parse(localStorage.getItem("mvc")||"[]");if(Array.isArray(c))cart=c.slice(0,300).filter(g=>Array.isArray(g)&&g.length>=6&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>=1&&n<=60)&&new Set(g).size===g.length)}catch(e){}
+function saveCart(){try{localStorage.setItem("mvc",JSON.stringify(cart))}catch(e){}}
+const cota=(t,n)=>Math.ceil(t*100/n-1e-6)/100;
+const lista=()=>cart.map((g,i)=>(i+1)+") "+g.map(pad).join(" - ")).join("\n");
+const MAXC=300,TOTAL=50063860;
+const int=v=>Math.round(v).toLocaleString("pt-BR");
+const umEm=c=>c>=TOTAL?"certeza":"1 em "+int(TOTAL/c);
+/* combinações de 6 diferentes no carrinho (jogos grandes podem se sobrepor) */
+function each6(g,f){const n=g.length,ix=[0,1,2,3,4,5];for(;;){let k=0;for(const i of ix)k=k*61+g[i];f(k);let i=5;while(i>=0&&ix[i]===n-6+i)i--;if(i<0)return;ix[i]++;for(let j=i+1;j<6;j++)ix[j]=ix[j-1]+1}}
+function combos(){const s=cart.reduce((a,g)=>a+comb(g.length,6),0);if(cart.length<2)return{n:s,up:false};if(s>200000)return{n:s,up:true};const set=new Set();cart.forEach(g=>each6(g,k=>set.add(k)));return{n:set.size,up:false}}
+const dezenas=()=>new Set(cart.flat()).size;
+/* bolão oficial: até 10 apostas iguais em quantidade de números, mínimo R$ 18, cotas de 2 ao teto da tabela */
+const BMIN=18,minCota=d=>d===6?7:8,maxCotas=d=>d===6?8:d===7?50:100;
+function boloes(){const by={};cart.forEach(g=>(by[g.length]=by[g.length]||[]).push(g));const out=[];
+Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(d=>{const l=by[d];for(let i=0;i<l.length;i+=10){const n=Math.min(10,l.length-i),tot=n*preco(d);out.push({d,n,tot,mx:Math.min(maxCotas(d),Math.floor(tot/minCota(d)+1e-9))})}});return out}
+function renderBol(np){const el=$("bolv");if(!cart.length){el.innerHTML="";return}
+if(np<2){el.innerHTML=`<p class="msg" style="margin:0">Com 2 pessoas ou mais, aqui aparece se esses jogos cabem num bolão oficial da Caixa.</p>`;return}
+const bs=boloes();
+el.innerHTML=(bs.length>1?`<p class="msg" style="margin:0">Esses jogos viram ${bs.length} bolões oficiais, porque cada bolão aceita até 10 apostas, todas com a mesma quantidade de números. Cada pessoa fica com uma cota de cada bolão.</p>`:"")
++bs.map((b,i)=>{const t=`${bs.length>1?'Bolão '+(i+1)+' · ':''}${b.n} ${b.n===1?'jogo':'jogos'} de ${b.d} números · ${brl(b.tot)}`;let m,ok=false;
+if(b.tot<BMIN){const f=Math.ceil((BMIN-b.tot)/preco(b.d));m=`Abaixo do mínimo de ${brl(BMIN)} para um bolão. Adicione mais ${f} ${f===1?'jogo':'jogos'} de ${b.d} números.`}
+else if(np>b.mx)m=`Com cota mínima de ${brl(minCota(b.d))}, esse bolão aceita ${b.mx===2?'só 2 cotas':'de 2 a '+b.mx+' cotas'}. Para ${np} pessoas, aumente o valor do bolão ou divida as pessoas.`;
+else{ok=true;const c=cota(b.tot,np);m=`Dá para registrar: ${np} cotas de ${brl(c)}. Sem tarifa se o grupo registrar na lotérica; como cota pronta, com tarifa de até 35%, sairia por até ${brl(Math.ceil(c*135-1e-6)/100)}.`}
+return `<div class="${ok?'ok':''}"><b>${ok?'✓':'✕'} ${t}</b><br>${m}</div>`}).join("")}
+function renderCart(){
+const tot=cart.reduce((s,g)=>s+preco(g.length),0);
+$("gc").textContent="🛒 "+cart.length+" · "+brl(tot);
+$("nbd").textContent=cart.length;$("nbd").hidden=!cart.length;
+$("hs").textContent=cart.length?cart.length+(cart.length===1?" jogo · ":" jogos · ")+brl(tot):"Veja o preço, divida o bolão e copie seus jogos.";
+$("cl").innerHTML=cart.length?cart.map((g,i)=>`<div class="g"><div><b>Jogo ${i+1}</b> · ${g.length} números · <strong>${brl(preco(g.length))}</strong><div class="nums">${g.map(pad).join(" - ")}</div><small class="msg">Chance de sena: ${umEm(comb(g.length,6))}</small></div><div class="ga"><button data-i="${i}" data-a="ed" aria-label="Editar jogo ${i+1}" title="Editar">✎</button><button data-i="${i}" data-a="rm" aria-label="Remover jogo ${i+1}" title="Remover">✕</button></div></div>`).join(""):'<p class="msg">Nenhum jogo ainda. Escolha os números e toque em “Adicionar ao carrinho”, ou use o gerador.</p>';
+$("tot").textContent=brl(tot);
+const np=Math.max(1,Math.floor(+$("pp").value)||1);$("cota").textContent=brl(cota(tot,np))+" cada";
+renderBol(np);const cb=combos();
+$("odds").textContent=cart.length?`${cart.length} ${cart.length===1?'jogo':'jogos'} · ${dezenas()} dezenas diferentes · ${int(cb.n)} ${cb.n===1?'combinação':'combinações'} de 6 números. Chance de sena com o carrinho: ${cb.up?'até ':''}${umEm(cb.n)}.`:"";
+const wt="Meus Números\n\n"+lista()+"\n\nTotal: "+brl(tot)+" · "+cart.length+(cart.length===1?" jogo":" jogos")+" · "+dezenas()+" dezenas diferentes\nChance de sena: "+(cb.up?"até ":"")+umEm(cb.n)+(np>1?"\nBolão com "+np+" pessoas: "+brl(cota(tot,np))+" cada":"")+"\n\nPara ter os mesmos jogos e conferir depois do sorteio, cole esta mensagem em Comparar › Parecidos entre si, no Trevo da Virada.";
+$("wa").hidden=!cart.length;$("wa").href="https://wa.me/?text="+encodeURIComponent(wt);
+renderCmp();cmpTab();renderRes()}
+$("add").onclick=()=>{if(sel.size<6){$("cnt").textContent="Escolha ao menos 6 números";return}
+if(edit>=0){const g=[...sel].sort((a,b)=>a-b),k=edit;if(cart.some((x,j)=>j!==k&&x.join()===g.join())){$("cnt").textContent="Esse jogo já está no carrinho";return}
+cart[k]=g;edit=-1;saveCart();sel=new Set();save();render();renderCart();show("carrinho");$("cpm").textContent="Jogo "+(k+1)+" atualizado ✓";return}
+if(cart.length>=MAXC){$("cnt").textContent="Carrinho cheio ("+MAXC+" jogos)";return}
+const g=[...sel].sort((a,b)=>a-b);if(cart.some(x=>x.join()===g.join())){$("cnt").textContent="Esse jogo já está no carrinho";return}
+cart.push(g);saveCart();sel=new Set();save();render();renderCart();
+$("add").textContent="Adicionado ✓";setTimeout(()=>$("add").textContent="Adicionar ao carrinho",1500)};
+$("cl").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;
+if(b.dataset.a==="ed"){edit=i;sel=new Set(cart[i]);save();render();show("numeros");return}
+if(edit===i)edit=-1;else if(edit>i)edit--;cart.splice(i,1);saveCart();renderCart();render()};
+$("emp").onclick=()=>{cart=[];saveCart();renderCart()};
+const MS=[[3099,'15/12',[28,30,33,43,51,57]],[3098,'13/12',[14,16,25,33,34,35]],[3097,'10/12',[8,12,33,37,39,60]],[3096,'08/12',[28,30,36,44,53,59]],[3095,'06/12',[33,36,44,46,47,60]],[3094,'03/12',[1,9,17,22,28,53]],[3093,'01/12',[9,11,20,32,40,49]],[3092,'29/11',[3,29,30,39,44,51]],[3091,'26/11',[4,19,22,23,28,37]],[3090,'24/11',[10,14,27,28,47,57]],[3089,'22/11',[17,18,27,36,58,59]],[3088,'19/11',[10,21,24,28,34,44]],[3087,'17/11',[6,10,23,25,48,50]],[3086,'15/11',[3,20,35,38,43,46]],[3085,'12/11',[10,27,29,37,39,59]],[3084,'10/11',[6,14,22,30,31,37]],[3083,'08/11',[22,25,29,37,46,54]],[3082,'06/11',[4,16,23,24,38,44]],[3081,'04/11',[10,17,42,43,57,59]],[3080,'01/11',[13,17,28,29,39,58]],[3079,'30/10',[5,9,16,40,41,59]],[3078,'29/10',[5,7,12,29,34,36]],[3077,'28/10',[2,14,18,31,35,40]],[3076,'27/10',[6,30,32,38,49,57]],[3075,'26/10',[7,10,14,27,36,55]],[3074,'24/10',[2,3,20,25,39,57]],[3073,'22/10',[4,13,23,28,41,58]],[3072,'20/10',[2,6,9,16,31,40]],[3071,'18/10',[12,22,41,45,51,52]],[3070,'14/10',[19,27,29,43,54,60]]];
+const V=D.map(d=>({l:String(d[0]),n:d[1]}));
+const M=MS.map(m=>({l:'#'+m[0]+' · '+m[1],n:m[2]}));
+function block(title,list,g){
+const rows=list.map(x=>({l:x.l,n:x.n,h:x.n.filter(n=>g.includes(n)).length}));
+const c=k=>rows.filter(r=>r.h===k).length;
+const best=Math.max(...rows.map(r=>r.h));
+const rh=rows.map(r=>`<div class='cr'><b>${r.l}</b>${r.n.map(n=>`<i class='${g.includes(n)?'h':''}'>${pad(n)}</i>`).join('')}<em>${r.h} ${r.h===1?'acerto':'acertos'}</em></div>`).join('');
+return `<div><strong style='font-size:.82rem'>${title}</strong><div class='sm'><span class='${c(6)?'hi':''}'>Sena: ${c(6)}</span><span class='${c(5)?'hi':''}'>Quina: ${c(5)}</span><span class='${c(4)?'hi':''}'>Quadra: ${c(4)}</span><span>Melhor: ${best} ${best===1?'acerto':'acertos'}</span></div><details><summary>Ver sorteio por sorteio</summary>${rh}</details></div>`}
+function renderCmp(){
+$("cm").innerHTML=cart.length?cart.map((g,i)=>`<div class='cg'><h3>Jogo ${i+1} · ${g.map(pad).join(' - ')}</h3>${block('Mega da Virada · 17 edições (2009–2025)',V,g)}${block('Mega-Sena · últimos 30 sorteios (3070–3099)',M,g)}</div>`).join(''):`<p class='msg'>Adicione jogos ao carrinho para ver a comparação.</p>`}
+$("hl").innerHTML=D.slice().reverse().map(d=>`<div><b>${d[0]}</b>${d[1].map(n=>`<span>${pad(n)}</span>`).join("")}</div>`).join("");
+function cmpTab(){
+const th=+$("th").value,n=cart.length,el=$("cp");
+if(n<2){el.innerHTML=`<p class='msg'>Adicione pelo menos 2 jogos ao carrinho (ou cole acima) para comparar.</p>`;return}
+const sh=(a,b)=>a.filter(x=>b.includes(x));
+const par=[...Array(n).keys()],f=x=>par[x]===x?x:(par[x]=f(par[x]));
+const pairs=[];
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const s=sh(cart[i],cart[j]);if(s.length>=th){pairs.push([i,j,s]);par[f(i)]=f(j)}}
+const gr={};for(let i=0;i<n;i++)(gr[f(i)]=gr[f(i)]||[]).push(i);
+const all=Object.values(gr),gs=all.filter(a=>a.length>1),solo=all.filter(a=>a.length===1).map(a=>a[0]);
+const inG=gs.reduce((s,a)=>s+a.length,0),L=a=>a.map(i=>i+1).join(', ');
+let h=`<div class='sm'><span class='${inG?'hi':''}'>${inG} de ${n} jogos têm parecidos</span><span>${gs.length} ${gs.length===1?'grupo':'grupos'}</span><span>${solo.length} ${solo.length===1?'diferente':'diferentes'}</span></div>`;
+h+=gs.map((a,k)=>{const u=new Set();let tot=0;a.forEach(i=>{tot+=cart[i].length;cart[i].forEach(x=>u.add(x))});
+const rows=pairs.filter(p=>a.includes(p[0])).map(p=>`<div class='cr'><b>Jogo ${p[0]+1} e ${p[1]+1}</b>${p[2].map(x=>`<i class='h'>${pad(x)}</i>`).join('')}<em>${p[2].length} iguais</em></div>`).join('');
+return `<div class='cg'><h3>Grupo ${k+1} · jogos ${L(a)}</h3><p class='msg'>Juntos usam só ${u.size} dezenas diferentes, de ${tot} marcadas.</p>${rows}</div>`}).join('');
+if(solo.length)h+=`<div class='cg'><h3>Sem parecidos · jogo${solo.length>1?'s':''} ${L(solo)}</h3><p class='msg'>Não chegam a ${th} números iguais com nenhum outro jogo.</p></div>`;
+const fr={};cart.forEach(g=>g.forEach(x=>fr[x]=(fr[x]||0)+1));
+const rep=Object.entries(fr).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+h+=`<div class='cg'><h3>${Object.keys(fr).length} dezenas diferentes no carrinho</h3>${rep.length?`<div class='sm'>${rep.map(e=>`<span>${pad(+e[0])} ×${e[1]}</span>`).join('')}</div><p class='msg'>Dezenas que aparecem em mais de um jogo.</p>`:`<p class='msg'>Nenhuma dezena se repete entre os jogos.</p>`}</div>`;
+const hd=cart.map((_,i)=>`<th>${i+1}</th>`).join('');
+const rt=cart.map((a,i)=>`<tr><th>${i+1}</th>${cart.map((b,j)=>{if(i===j)return `<td class='d'>–</td>`;const k=sh(a,b).length;return `<td class='${k>=th?'m':''}'>${k}</td>`}).join('')}</tr>`).join('');
+h+=`<details><summary>Tabela de números iguais entre cada par</summary><div class='ov'><table class='mx'><tr><th></th>${hd}</tr>${rt}</table></div></details>`;
+el.innerHTML=h}
+$("th").onchange=()=>{ST.th=+$("th").value;saveSt();cmpTab()};
+$("imp").onclick=()=>{let ok=0,bad=0,dup=0,cheio=0;
+$("pt").value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||!/\d/.test(l)||/^(meus|total|dividido|chance|bol[aã]o|para )/i.test(l))return;
+l=l.replace(/^(?:jogo\s*)?\d{1,3}\s*[).:]\s+/i,"");
+const nums=[...new Set((l.match(/\d+/g)||[]).map(Number))];
+if(nums.length>=6&&nums.length<=20&&nums.every(x=>x>=1&&x<=60)){const g=nums.sort((a,b)=>a-b);if(cart.some(x=>x.join()===g.join()))dup++;else if(cart.length>=MAXC)cheio++;else{cart.push(g);ok++}}else bad++});
+saveCart();renderCart();
+$("impm").textContent=ok+(ok===1?" jogo adicionado":" jogos adicionados")+(dup?" · "+dup+" repetido(s) ignorado(s)":"")+(cheio?" · "+cheio+" não couberam: o carrinho aceita até "+MAXC+" jogos":"")+(bad?" · "+bad+" linha(s) ignorada(s): use de 6 a 20 números entre 1 e 60":"");
+if(ok){$("pt").value="";ST.d="";saveSt()}};
+$("pt").oninput=()=>{ST.d=$("pt").value.slice(0,4000);saveSt()};
+$("cmm").onclick=e=>{const b=e.target.closest("button");if(!b)return;ST.cm=b.dataset.m;saveSt();applyCm()};
+function applyCm(){document.querySelectorAll("#cmm button").forEach(x=>x.classList.toggle("on",x.dataset.m===ST.cm));$("cm-a").hidden=ST.cm!=="a";$("cm-b").hidden=ST.cm!=="b"}
+function gap(n){for(let i=D.length-1;i>=0;i--)if(D[i][1].includes(n))return D.length-1-i;return D.length}
+const avgS=Math.round(D.reduce((s,d)=>s+d[1].reduce((x,y)=>x+y,0),0)/D.length);
+function bal(a){const e=a.filter(x=>x%2===0).length,lo=a.filter(x=>x<=30).length;return `${e} ${e===1?'par':'pares'}, ${a.length-e} ${a.length-e===1?'ímpar':'ímpares'} · ${lo} baixos, ${a.length-lo} altos · soma ${a.reduce((x,y)=>x+y,0)} (média da Virada: ${avgS})`}
+function genOne(n,o,others){
+for(let t=0;t<500;t++){
+const pool=[...Array(60).keys()].map(i=>i+1).filter(x=>!(o.z&&C[x-1]===0));
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const g=pool.slice(0,n).sort((a,b)=>a-b);
+if(others.some(x=>x.join()===g.join()))continue;
+if(o.p){const e=g.filter(x=>x%2===0).length;if(Math.abs(e-(n-e))>1)continue}
+if(o.s&&g.some((x,i)=>i&&x-g[i-1]===1))continue;
+if(o.d&&others.some(x=>x.filter(y=>g.includes(y)).length>2))continue;
+return g}
+return null}
+function readG(){ST.g={q:cl($("g_q").value,1,20,3),n:cl($("g_n").value,6,20,6),p:+$("g_p").checked,s:+$("g_s").checked,d:+$("g_d").checked,z:+$("g_z").checked};$("g_q").value=ST.g.q;$("g_n").value=ST.g.n;saveSt()}
+["g_q","g_n","g_p","g_s","g_d","g_z"].forEach(id=>$(id).onchange=readG);
+$("gen").onclick=()=>{readG();const q=ST.g.q,n=ST.g.n,o={p:ST.g.p,s:ST.g.s,d:ST.g.d,z:ST.g.z};
+const room=MAXC-cart.length;if(room<=0){$("gm").textContent="O carrinho já tem "+MAXC+" jogos, o máximo.";return}
+const made=[];for(let i=0;i<Math.min(q,room);i++){const g=genOne(n,o,[...cart,...made]);if(!g)break;made.push(g)}
+cart.push(...made);saveCart();renderCart();
+$("gm").textContent=made.length?made.length+(made.length===1?" jogo adicionado":" jogos adicionados")+" ao carrinho."+(made.length<q?(q>room?" O carrinho aceita até "+MAXC+" jogos.":" Não consegui gerar todos com essas regras: afrouxe alguma."):""):"Não consegui gerar com essas regras: afrouxe alguma.";
+$("gmore").hidden=!made.length};
+$("pp").oninput=()=>{ST.pp=cl($("pp").value,1,500,1);saveSt();renderCart()};
+/* conferir resultado */
+let res=null;try{const r=JSON.parse(localStorage.getItem("mvr")||"null");if(Array.isArray(r)&&r.length===6&&r.every(n=>Number.isInteger(n)&&n>=1&&n<=60)&&new Set(r).size===6)res=r}catch(e){}
+if(res)$("rn").value=res.map(pad).join(" ");
+function check(){const a=[...new Set(($("rn").value.match(/\d+/g)||[]).map(Number))];
+if(a.length!==6||!a.every(x=>x>=1&&x<=60)){$("rm").textContent="Digite exatamente 6 números diferentes, de 1 a 60.";return}
+res=a.sort((x,y)=>x-y);try{localStorage.setItem("mvr",JSON.stringify(res))}catch(e){}$("rm").textContent="";renderRes()}
+$("rok").onclick=check;
+$("rn").onkeydown=e=>{if(e.key==="Enter")check()};
+$("rtest").onclick=()=>{$("rn").value=MS[0][2].map(pad).join(" ");check()};
+$("rclr").onclick=()=>{res=null;$("rn").value="";$("rm").textContent="";try{localStorage.removeItem("mvr")}catch(e){}renderRes()};
+function renderRes(){const el=$("rr");
+if(!res){el.innerHTML="";return}
+if(!cart.length){el.innerHTML=`<p class="msg">Sorteadas: <b>${res.map(pad).join(" - ")}</b>. Adicione jogos ao carrinho para conferir.</p>`;return}
+let S=0,Q=0,R=0;
+const fx=(s,q,r)=>[s&&`${s} ${s===1?'sena':'senas'}`,q&&`${q} ${q===1?'quina':'quinas'}`,r&&`${r} ${r===1?'quadra':'quadras'}`].filter(Boolean).join(" · ");
+const rows=cart.map((g,i)=>{const k=g.filter(n=>res.includes(n)).length,n=g.length;
+const s=comb(k,6),q=comb(k,5)*(n-k),r=comb(k,4)*comb(n-k,2);S+=s;Q+=q;R+=r;const f=fx(s,q,r);
+return `<div class="cr"><b>Jogo ${i+1}</b>${g.map(x=>`<i class="${res.includes(x)?'h':''}">${pad(x)}</i>`).join('')}<em>${k} ${k===1?'acerto':'acertos'}${f?' · '+f:''}</em></div>`}).join("");
+el.innerHTML=`<p class="msg" style="margin:6px 0">Sorteadas: <b>${res.map(pad).join(" - ")}</b></p>`
++(S||Q||R?`<div class="win">🎉 ${fx(S,Q,R)} no carrinho!</div>`:"")
++`<div class="sm"><span class="${S?'hi':''}">Sena: ${S}</span><span class="${Q?'hi':''}">Quina: ${Q}</span><span class="${R?'hi':''}">Quadra: ${R}</span></div>${rows}`
++`<p class="msg">Em jogos com mais de 6 números, conta cada combinação de 6 premiada. O valor de cada prêmio depende do rateio da Caixa; confira sempre no app Loterias Caixa ou na lotérica.</p>`}
+/* contagem regressiva */
+const END=Date.UTC(2027,0,1,1,0),DRAW=Date.UTC(2027,0,1,14,0);
+function cdTick(){const now=Date.now(),s=Math.floor(Math.max(0,DRAW-now)/1000);
+const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+$("cdd").textContent=d;$("cdh").textContent=pad(h);$("cdm").textContent=pad(m);$("cds").textContent=pad(s%60);
+$("hcd").textContent=s>0?d+"d":"Sorteio realizado";$("hcm").textContent=s>0?pad(h)+":"+pad(m)+":"+pad(s%60):"";$("hcm").hidden=!(s>0);
+let t;if(now<END){const e=Math.floor((END-now)/60000);t="Apostas até 22h de 31/12: faltam "+Math.floor(e/1440)+" d "+Math.floor(e%1440/60)+" h "+e%60+" min"}
+else if(now<DRAW)t="Apostas encerradas. O sorteio será em 1º/01, às 11h.";else t="Sorteio realizado. Confira seus jogos em Carrinho › Conferir resultado.";
+$("cd2").textContent=t}
+/* chave Pix e janelas */
+async function copyPix(b){const t=$("pixk").textContent.trim();
+try{await navigator.clipboard.writeText(t);b.textContent="Chave copiada ✓"}catch(e){const r=document.createRange();r.selectNodeContents(b.id==="pixcp2"?$("dk"):$("pixk"));const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent="Copie a chave acima"}
+setTimeout(()=>b.textContent="Copiar chave Pix",2500)}
+$("pixcp").onclick=()=>copyPix($("pixcp"));$("pixcp2").onclick=()=>copyPix($("pixcp2"));
+const calmo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(d){const fx=d.querySelector(".fx");if(!fx)return;if(calmo()){fx.innerHTML="";return}
+const c=["#FFC83D","#5B72FF","#3DD17A","#FF8FB3","#FFFFFF"];
+fx.innerHTML=Array.from({length:22},(_,i)=>`<span style="left:${(Math.random()*100).toFixed(1)}%;background:${c[i%5]};animation-delay:${(.15+Math.random()*.7).toFixed(2)}s;--x:${Math.round(Math.random()*80-40)}px;--r:${Math.round(Math.random()*720-360)}deg"></span>`).join("")}
+const openD=d=>{d.classList.remove("out");try{d.showModal()}catch(e){d.setAttribute("open","")}if(d.id==="intro")burst(d)};
+const closeD=d=>{const fin=()=>{d.classList.remove("out");try{d.close()}catch(e){d.removeAttribute("open")}};
+if(calmo()||!d.open||d.classList.contains("out")){fin();return}d.classList.add("out");setTimeout(fin,220)};
+document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){closeD(c.closest("dialog"));return}
+const g=e.target.closest("[data-go]");if(g){show(g.dataset.go)}});
+$("cpy").onclick=async()=>{if(!cart.length){$("cpm").textContent="O carrinho está vazio. Adicione jogos antes de copiar.";return}
+$("cpm").textContent="";const t="Meus Números\n\n"+lista();let ok=true;
+try{await navigator.clipboard.writeText(t)}catch(e){ok=false}
+$("dk").textContent=$("pixk").textContent.trim();$("dh").textContent=ok?"Seus jogos foram copiados ✓":"Quase lá: copie seus jogos";
+const ta=$("dta");ta.hidden=ok;if(!ok)ta.value=t;openD($("dn"));if(!ok){ta.focus();ta.select()}};
+$("showintro").onclick=()=>openD($("intro"));
+let wp=0;$("wipe").onclick=()=>{const b=$("wipe");
+if(!wp){wp=1;b.textContent="Toque de novo para apagar tudo";setTimeout(()=>{wp=0;b.textContent="Apagar meus dados neste aparelho"},4000);return}
+try{["mv","mvc","mvs","mvr"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+sel=new Set();cart=[];res=null;$("rn").value="";$("rm").textContent="";order="num";Object.assign(ST,{o:"num",pp:1,th:3,cm:"a",d:"",g:{q:3,n:6,p:1,s:1,d:1,z:0}});applySt();render();renderCart();
+wp=0;b.textContent="Dados apagados ✓";setTimeout(()=>b.textContent="Apagar meus dados neste aparelho",2500)};
+/* telas */
+let cur="";
+function show(n){if(!SCR.includes(n))n="inicio";
+SCR.forEach(k=>$("s-"+k).hidden=k!==n);
+document.querySelectorAll("#nav button").forEach(b=>{if(b.dataset.go===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+$("bar").hidden=n!=="numeros";document.body.classList.toggle("sc-numeros",n==="numeros");
+const ch=cur!==n;cur=n;ST.s=n;saveSt();
+if(location.hash!=="#"+n){try{location.hash=n}catch(e){}}
+if(ch)window.scrollTo(0,0);document.body.classList.remove("navh")}
+{let y=scrollY,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{const n=scrollY,d=n-y,fim=n+innerHeight>=document.documentElement.scrollHeight-4;
+if(fim)document.body.classList.remove("navh");else if(Math.abs(d)>8){document.body.classList.toggle("navh",d>0&&n>80);y=n}
+if(fim)y=n;tk=0})},{passive:true})}
+document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=checkbox]),textarea,select"))document.body.classList.add("kb")});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("input:not([type=checkbox]),textarea,select"))document.body.classList.remove("kb")},350));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(SCR.includes(h)&&h!==cur)show(h)});
+function applySt(){document.querySelectorAll("#tabs button").forEach(x=>{x.classList.toggle("on",x.dataset.o===order);x.setAttribute("aria-pressed",x.dataset.o===order)});
+$("pp").value=ST.pp;$("th").value=String(ST.th);$("pt").value=ST.d;
+$("g_q").value=ST.g.q;$("g_n").value=ST.g.n;$("g_p").checked=!!ST.g.p;$("g_s").checked=!!ST.g.s;$("g_d").checked=!!ST.g.d;$("g_z").checked=!!ST.g.z;applyCm()}
+applySt();renderCart();render();cdTick();setInterval(cdTick,1000);
+{const h=location.hash.slice(1);show(SCR.includes(h)?h:ST.s)}
+openD($("intro"));
+</script>
+</body>
+</html>
